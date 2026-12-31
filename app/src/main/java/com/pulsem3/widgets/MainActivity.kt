@@ -161,7 +161,13 @@ private fun prettyName(fileName: String): String =
 private data class LiveWidgetInfo(val title: String, val grid: String, val subtitle: String)
 
 private val liveWidgets = listOf(
-    LiveWidgetInfo("M3 Gallery Skin", "2×2+", "Shows any of the 104 designs • Lawnchair stretch"),
+    LiveWidgetInfo("Search Pill", "4×1+", "Native M3 web search pill • Reflows cleanly"),
+    LiveWidgetInfo("Quick Settings Tiles", "4×1+", "Wi-Fi, Bluetooth, Sound & Display shortcuts"),
+    LiveWidgetInfo("Calendar & Progress", "2×2+", "Live day card + month & year progress"),
+    LiveWidgetInfo("Live Storage & RAM", "4×2+", "Real StatFs storage & free RAM bars"),
+    LiveWidgetInfo("Daily Quote", "4×2+", "Clean daily quote card • Rotating copy"),
+    LiveWidgetInfo("World Clock", "4×2+", "Live local time + UTC dual-zone reflow"),
+    LiveWidgetInfo("M3 Smart Live Card", "2×2+", "Adaptive live card • Material You colors"),
     LiveWidgetInfo("Scallop Analog Clock", "2×2+", "12-lobe dial • Live hands • Strict FillBounds"),
     LiveWidgetInfo("Tall Expressive Clock", "2×2+", "Bold stacked time • Tap for 12/24h"),
     LiveWidgetInfo("Battery Ring", "2×2+", "Live charge arc • Wide pill or square stretch"),

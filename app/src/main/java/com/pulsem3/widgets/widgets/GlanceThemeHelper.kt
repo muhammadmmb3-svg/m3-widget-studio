@@ -113,5 +113,11 @@ object PulseGlanceTheme {
         BatteryRingWidget().updateAll(context)
         DotDateWidget().updateAll(context)
         GallerySkinWidget().updateAll(context)
+        SearchPillWidget().updateAll(context)
+        QuickTogglesWidget().updateAll(context)
+        CalendarAgendaWidget().updateAll(context)
+        StorageRamWidget().updateAll(context)
+        QuoteCardWidget().updateAll(context)
+        WorldClockWidget().updateAll(context)
     }
 }

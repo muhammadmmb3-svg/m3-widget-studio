@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">M3 FOR GALAXY</string>
-    <string name="widget_gallery_label">M3 Live Smart Widget (Free Size)</string>
+    <string name="widget_gallery_label">M3 Smart Live Card (Free Size)</string>
     <string name="widget_clock_label">Clock &amp; Date (4x2)</string>
     <string name="widget_battery_label">Battery &amp; System (4x2)</string>
     <string name="widget_hydration_label">Hydration Tracker (2x2)</string>
@@ -13,4 +13,10 @@
     <string name="widget_tall_clock_label">Tall Expressive Clock (2x2)</string>
     <string name="widget_battery_ring_label">Battery Ring (2x2)</string>
     <string name="widget_dot_date_label">Dot-Matrix Date (2x2)</string>
+    <string name="widget_search_pill_label">Search Pill (4x1)</string>
+    <string name="widget_quick_toggles_label">Quick Settings Tiles (4x1)</string>
+    <string name="widget_calendar_agenda_label">Calendar &amp; Month Progress (2x2)</string>
+    <string name="widget_storage_ram_label">Live Storage &amp; RAM (4x2)</string>
+    <string name="widget_quote_card_label">Daily Quote (4x2)</string>
+    <string name="widget_world_clock_label">World Clock (4x2)</string>
 </resources>

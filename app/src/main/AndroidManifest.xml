@@ -93,5 +93,36 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/gallery_skin_widget_info" />
         </receiver>
 
+
+        <receiver android:name=".widgets.SearchPillWidgetReceiver" android:exported="true" android:label="@string/widget_search_pill_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/search_pill_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.QuickTogglesWidgetReceiver" android:exported="true" android:label="@string/widget_quick_toggles_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_toggles_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.CalendarAgendaWidgetReceiver" android:exported="true" android:label="@string/widget_calendar_agenda_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/calendar_agenda_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.StorageRamWidgetReceiver" android:exported="true" android:label="@string/widget_storage_ram_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/storage_ram_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.QuoteCardWidgetReceiver" android:exported="true" android:label="@string/widget_quote_card_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/quote_card_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.WorldClockWidgetReceiver" android:exported="true" android:label="@string/widget_world_clock_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/world_clock_widget_info" />
+        </receiver>
+
     </application>
 </manifest>
