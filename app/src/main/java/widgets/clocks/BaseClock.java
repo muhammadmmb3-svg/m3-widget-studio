@@ -1,4 +1,5 @@
 package widgets.clocks;
+import com.pulsem3.widgets.R;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
