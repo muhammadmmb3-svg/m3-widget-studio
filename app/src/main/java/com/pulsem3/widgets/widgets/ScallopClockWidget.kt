@@ -32,7 +32,7 @@ class ScallopClockWidget : GlanceAppWidget() {
                 val bg = GlanceTheme.colors.primaryContainer.getColor(context)
                 val hr = GlanceTheme.colors.primary.getColor(context)
                 val mn = GlanceTheme.colors.onPrimaryContainer.getColor(context)
-                val dot = GlanceTheme.colors.tertiary.getColor(context)
+                val dot = GlanceTheme.colors.secondary.getColor(context)
                 val alphaBg = bg.copy(alpha = settings.opacityPercent.coerceIn(45, 100) / 100f)
 
                 val bmp = ExpressiveCanvas.drawScallopClock(

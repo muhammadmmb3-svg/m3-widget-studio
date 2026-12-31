@@ -97,7 +97,7 @@ import com.pulsem3.widgets.data.SystemMetrics
 import com.pulsem3.widgets.data.WeatherService
 import com.pulsem3.widgets.data.WidgetRepository
 import com.pulsem3.widgets.data.WidgetSettings
-import com.pulsem3.widgets.ui.theme.M3WidgetStudioTheme
+import com.pulsem3.widgets.ui.theme.PulseM3Theme
 import com.pulsem3.widgets.widgets.PulseGlanceTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -112,7 +112,7 @@ class MainActivity : ComponentActivity() {
             val repo = remember { WidgetRepository(context) }
             val settings by repo.settingsFlow.collectAsState(initial = WidgetSettings())
 
-            M3WidgetStudioTheme(palette = settings.palette) {
+            PulseM3Theme(preset = settings.palette) {
                 PulseAppShell(repo = repo, settings = settings)
             }
         }
