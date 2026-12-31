@@ -2,13 +2,13 @@
     <string name="app_name">Pulse M3 Widgets</string>
 
     <string name="widget_clock_label">M3 Clock &amp; Date</string>
-    <string name="widget_clock_desc">Expressive Material You clock and date pill</string>
+    <string name="widget_clock_desc">Expressive responsive Material You clock and date</string>
 
     <string name="widget_battery_label">M3 System &amp; Battery</string>
     <string name="widget_battery_desc">Live battery level, RAM, and storage bars</string>
 
     <string name="widget_hydration_label">M3 Water Tracker</string>
-    <string name="widget_hydration_desc">One-tap daily hydration goal tracker</string>
+    <string name="widget_hydration_desc">Clean one-tap daily hydration goal tracker</string>
 
     <string name="widget_todo_label">M3 Quick To-Do</string>
     <string name="widget_todo_desc">Interactive checklist right on your home screen</string>
@@ -18,4 +18,10 @@
 
     <string name="widget_focus_label">M3 Focus Timer</string>
     <string name="widget_focus_desc">Quick Pomodoro preset card with 15, 25, or 50 min sessions</string>
+
+    <string name="widget_weather_label">M3 Live Weather</string>
+    <string name="widget_weather_desc">Real-time temperature, highs/lows, and humidity via Open-Meteo</string>
+
+    <string name="widget_streak_label">M3 Habit Streak</string>
+    <string name="widget_streak_desc">7-day streak dot tracker with one-tap check-in</string>
 </resources>

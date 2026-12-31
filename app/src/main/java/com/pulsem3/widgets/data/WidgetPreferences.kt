@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -33,29 +34,57 @@ data class TodoItem(
 
 data class WidgetSettings(
     val palette: PalettePreset = PalettePreset.DYNAMIC,
+    val cornerRadiusDp: Int = 28,
+    val opacityPercent: Int = 100,
     val use24HourClock: Boolean = false,
     val waterCount: Int = 3,
     val waterGoal: Int = 8,
-    val stickyNote: String = "Ship Pulse M3 Widgets v1.0 to Google Play.",
+    val stickyNote: String = "Ship Pulse M3 Widgets v2!",
     val focusMinutes: Int = 25,
     val focusRunning: Boolean = false,
+    val weatherCity: String = "Lahore",
+    val weatherLat: Double = 31.5204,
+    val weatherLon: Double = 74.3587,
+    val weatherTempC: Int? = null,
+    val weatherHighC: Int = 0,
+    val weatherLowC: Int = 0,
+    val weatherHumidity: Int = 0,
+    val weatherCondition: String = "Tap to refresh",
+    val weatherIcon: String = "🌤️",
+    val habitName: String = "Daily Focus",
+    val habitDaysMask: Int = 0b0111011, // 7-day sample mask (bit 6 = today)
+    val rewardUnlocks: Int = 0,
     val todos: List<TodoItem> = defaultTodos
 )
 
 val defaultTodos = listOf(
-    TodoItem("1", "Test widgets on Pixel & One UI", false),
-    TodoItem("2", "Polish Play Store screenshots", false),
-    TodoItem("3", "Invite 15 closed-test friends", true)
+    TodoItem("1", "Test v2 widgets on home screen", false),
+    TodoItem("2", "Take Play Store screenshots", false),
+    TodoItem("3", "Set real AdMob unit IDs", true)
 )
 
 object WidgetPrefsKeys {
     val PALETTE = stringPreferencesKey("palette_preset")
+    val CORNER_RADIUS = intPreferencesKey("corner_radius_dp")
+    val OPACITY = intPreferencesKey("opacity_percent")
     val USE_24H = booleanPreferencesKey("use_24h_clock")
     val WATER_COUNT = intPreferencesKey("water_count")
     val WATER_GOAL = intPreferencesKey("water_goal")
     val STICKY_NOTE = stringPreferencesKey("sticky_note")
     val FOCUS_MINUTES = intPreferencesKey("focus_minutes")
     val FOCUS_RUNNING = booleanPreferencesKey("focus_running")
+    val WEATHER_CITY = stringPreferencesKey("weather_city")
+    val WEATHER_LAT = doublePreferencesKey("weather_lat")
+    val WEATHER_LON = doublePreferencesKey("weather_lon")
+    val WEATHER_TEMP = intPreferencesKey("weather_temp_c")
+    val WEATHER_HIGH = intPreferencesKey("weather_high_c")
+    val WEATHER_LOW = intPreferencesKey("weather_low_c")
+    val WEATHER_HUMIDITY = intPreferencesKey("weather_humidity")
+    val WEATHER_CONDITION = stringPreferencesKey("weather_condition")
+    val WEATHER_ICON = stringPreferencesKey("weather_icon")
+    val HABIT_NAME = stringPreferencesKey("habit_name")
+    val HABIT_MASK = intPreferencesKey("habit_days_mask")
+    val REWARD_UNLOCKS = intPreferencesKey("reward_unlocks")
     val TODOS_RAW = stringPreferencesKey("todos_raw")
 }
 
@@ -82,13 +111,26 @@ class WidgetRepository(private val context: Context) {
     val settingsFlow: Flow<WidgetSettings> = context.widgetDataStore.data.map { prefs ->
         WidgetSettings(
             palette = PalettePreset.fromId(prefs[WidgetPrefsKeys.PALETTE]),
+            cornerRadiusDp = (prefs[WidgetPrefsKeys.CORNER_RADIUS] ?: 28).coerceIn(12, 36),
+            opacityPercent = (prefs[WidgetPrefsKeys.OPACITY] ?: 100).coerceIn(45, 100),
             use24HourClock = prefs[WidgetPrefsKeys.USE_24H] ?: false,
             waterCount = prefs[WidgetPrefsKeys.WATER_COUNT] ?: 3,
             waterGoal = (prefs[WidgetPrefsKeys.WATER_GOAL] ?: 8).coerceIn(1, 20),
-            stickyNote = prefs[WidgetPrefsKeys.STICKY_NOTE]
-                ?: "Ship Pulse M3 Widgets v1.0 to Google Play.",
+            stickyNote = prefs[WidgetPrefsKeys.STICKY_NOTE] ?: "Ship Pulse M3 Widgets v2!",
             focusMinutes = prefs[WidgetPrefsKeys.FOCUS_MINUTES] ?: 25,
             focusRunning = prefs[WidgetPrefsKeys.FOCUS_RUNNING] ?: false,
+            weatherCity = prefs[WidgetPrefsKeys.WEATHER_CITY] ?: "Lahore",
+            weatherLat = prefs[WidgetPrefsKeys.WEATHER_LAT] ?: 31.5204,
+            weatherLon = prefs[WidgetPrefsKeys.WEATHER_LON] ?: 74.3587,
+            weatherTempC = prefs[WidgetPrefsKeys.WEATHER_TEMP],
+            weatherHighC = prefs[WidgetPrefsKeys.WEATHER_HIGH] ?: 0,
+            weatherLowC = prefs[WidgetPrefsKeys.WEATHER_LOW] ?: 0,
+            weatherHumidity = prefs[WidgetPrefsKeys.WEATHER_HUMIDITY] ?: 0,
+            weatherCondition = prefs[WidgetPrefsKeys.WEATHER_CONDITION] ?: "Tap to refresh",
+            weatherIcon = prefs[WidgetPrefsKeys.WEATHER_ICON] ?: "🌤️",
+            habitName = prefs[WidgetPrefsKeys.HABIT_NAME] ?: "Daily Focus",
+            habitDaysMask = prefs[WidgetPrefsKeys.HABIT_MASK] ?: 0b0111011,
+            rewardUnlocks = prefs[WidgetPrefsKeys.REWARD_UNLOCKS] ?: 0,
             todos = TodoCodec.decode(prefs[WidgetPrefsKeys.TODOS_RAW])
         )
     }
@@ -97,14 +139,21 @@ class WidgetRepository(private val context: Context) {
         context.widgetDataStore.edit { it[WidgetPrefsKeys.PALETTE] = preset.id }
     }
 
+    suspend fun setCornerRadius(dp: Int) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.CORNER_RADIUS] = dp.coerceIn(12, 36) }
+    }
+
+    suspend fun setOpacity(percent: Int) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.OPACITY] = percent.coerceIn(45, 100) }
+    }
+
     suspend fun setUse24Hour(use24h: Boolean) {
         context.widgetDataStore.edit { it[WidgetPrefsKeys.USE_24H] = use24h }
     }
 
     suspend fun toggleUse24Hour() {
         context.widgetDataStore.edit {
-            val current = it[WidgetPrefsKeys.USE_24H] ?: false
-            it[WidgetPrefsKeys.USE_24H] = !current
+            it[WidgetPrefsKeys.USE_24H] = !(it[WidgetPrefsKeys.USE_24H] ?: false)
         }
     }
 
@@ -114,14 +163,6 @@ class WidgetRepository(private val context: Context) {
             val current = prefs[WidgetPrefsKeys.WATER_COUNT] ?: 3
             prefs[WidgetPrefsKeys.WATER_COUNT] = (current + delta).coerceIn(0, goal * 2)
         }
-    }
-
-    suspend fun resetWater() {
-        context.widgetDataStore.edit { it[WidgetPrefsKeys.WATER_COUNT] = 0 }
-    }
-
-    suspend fun setWaterGoal(goal: Int) {
-        context.widgetDataStore.edit { it[WidgetPrefsKeys.WATER_GOAL] = goal.coerceIn(1, 20) }
     }
 
     suspend fun setStickyNote(text: String) {
@@ -137,8 +178,43 @@ class WidgetRepository(private val context: Context) {
 
     suspend fun toggleFocusRunning() {
         context.widgetDataStore.edit {
-            val current = it[WidgetPrefsKeys.FOCUS_RUNNING] ?: false
-            it[WidgetPrefsKeys.FOCUS_RUNNING] = !current
+            it[WidgetPrefsKeys.FOCUS_RUNNING] = !(it[WidgetPrefsKeys.FOCUS_RUNNING] ?: false)
+        }
+    }
+
+    suspend fun saveWeather(snap: WeatherSnapshot) {
+        context.widgetDataStore.edit {
+            it[WidgetPrefsKeys.WEATHER_TEMP] = snap.tempC
+            it[WidgetPrefsKeys.WEATHER_HIGH] = snap.highC
+            it[WidgetPrefsKeys.WEATHER_LOW] = snap.lowC
+            it[WidgetPrefsKeys.WEATHER_HUMIDITY] = snap.humidity
+            it[WidgetPrefsKeys.WEATHER_CONDITION] = snap.condition
+            it[WidgetPrefsKeys.WEATHER_ICON] = snap.icon
+        }
+    }
+
+    suspend fun setWeatherCity(city: String, lat: Double, lon: Double) {
+        context.widgetDataStore.edit {
+            it[WidgetPrefsKeys.WEATHER_CITY] = city
+            it[WidgetPrefsKeys.WEATHER_LAT] = lat
+            it[WidgetPrefsKeys.WEATHER_LON] = lon
+        }
+    }
+
+    suspend fun toggleHabitToday() {
+        context.widgetDataStore.edit { prefs ->
+            val mask = prefs[WidgetPrefsKeys.HABIT_MASK] ?: 0b0111011
+            prefs[WidgetPrefsKeys.HABIT_MASK] = mask xor (1 shl 6)
+        }
+    }
+
+    suspend fun setHabitName(name: String) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.HABIT_NAME] = name.ifBlank { "Daily Focus" } }
+    }
+
+    suspend fun incrementRewardUnlocks() {
+        context.widgetDataStore.edit {
+            it[WidgetPrefsKeys.REWARD_UNLOCKS] = (it[WidgetPrefsKeys.REWARD_UNLOCKS] ?: 0) + 1
         }
     }
 
@@ -157,8 +233,7 @@ class WidgetRepository(private val context: Context) {
         context.widgetDataStore.edit { prefs ->
             val current = TodoCodec.decode(prefs[WidgetPrefsKeys.TODOS_RAW])
             val newId = (System.currentTimeMillis() % 100000).toString()
-            val updated = (listOf(TodoItem(newId, clean, false)) + current).take(6)
-            prefs[WidgetPrefsKeys.TODOS_RAW] = TodoCodec.encode(updated)
+            prefs[WidgetPrefsKeys.TODOS_RAW] = TodoCodec.encode((listOf(TodoItem(newId, clean, false)) + current).take(6))
         }
     }
 

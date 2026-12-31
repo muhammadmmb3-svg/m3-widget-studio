@@ -45,13 +45,7 @@ object SystemMetrics {
         } else 0
         val freeGb = (availBytes / (1024L * 1024L * 1024L)).toInt()
 
-        return SystemSnapshot(
-            batteryPercent = batteryPct,
-            isCharging = isCharging,
-            ramPercent = ramPct,
-            storagePercent = storagePct,
-            storageFreeGb = freeGb
-        )
+        return SystemSnapshot(batteryPct, isCharging, ramPct, storagePct, freeGb)
     }
 
     fun formatTime(use24Hour: Boolean): String {

@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.LocalSize
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -44,14 +45,22 @@ class ClockDateWidget : GlanceAppWidget() {
         val dateText = SystemMetrics.formatDate()
 
         provideContent {
+            val size = LocalSize.current
+            val clockSize = when {
+                size.width >= 260.dp && size.height >= 140.dp -> 64.sp
+                size.width >= 200.dp -> 50.sp
+                else -> 38.sp
+            }
+            val dateSize = if (size.width >= 260.dp) 18.sp else 14.sp
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.primaryContainer.getColor(context)
                 Box(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(28.dp)
-                        .background(GlanceTheme.colors.primaryContainer)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .clickable(actionRunCallback<ToggleClockFormatAction>())
-                        .padding(18.dp),
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -60,17 +69,17 @@ class ClockDateWidget : GlanceAppWidget() {
                                 text = timeText,
                                 style = TextStyle(
                                     color = GlanceTheme.colors.onPrimaryContainer,
-                                    fontSize = 42.sp,
+                                    fontSize = clockSize,
                                     fontWeight = FontWeight.Bold
                                 )
                             )
-                            Spacer(modifier = GlanceModifier.width(6.dp))
+                            Spacer(modifier = GlanceModifier.width(8.dp))
                             Text(
                                 text = suffix,
                                 style = TextStyle(
                                     color = GlanceTheme.colors.primary,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold
                                 )
                             )
                         }
@@ -79,7 +88,7 @@ class ClockDateWidget : GlanceAppWidget() {
                             text = dateText,
                             style = TextStyle(
                                 color = GlanceTheme.colors.onPrimaryContainer,
-                                fontSize = 14.sp,
+                                fontSize = dateSize,
                                 fontWeight = FontWeight.Medium
                             )
                         )

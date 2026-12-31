@@ -35,11 +35,12 @@ class StickyNoteWidget : GlanceAppWidget() {
 
         provideContent {
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.primaryContainer.getColor(context)
                 Column(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(24.dp)
-                        .background(GlanceTheme.colors.primaryContainer)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .clickable(actionStartActivity<MainActivity>())
                         .padding(16.dp)
                 ) {

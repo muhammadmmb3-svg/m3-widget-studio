@@ -44,13 +44,14 @@ class BatterySystemWidget : GlanceAppWidget() {
 
         provideContent {
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.surface.getColor(context)
                 Column(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(24.dp)
-                        .background(GlanceTheme.colors.surface)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .clickable(actionRunCallback<RefreshSystemMetricsAction>())
-                        .padding(16.dp),
+                        .padding(18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
@@ -61,7 +62,7 @@ class BatterySystemWidget : GlanceAppWidget() {
                             text = if (snap.isCharging) "Battery ⚡" else "System",
                             style = TextStyle(
                                 color = GlanceTheme.colors.onSurface,
-                                fontSize = 14.sp,
+                                fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             ),
                             modifier = GlanceModifier.defaultWeight()
@@ -74,12 +75,12 @@ class BatterySystemWidget : GlanceAppWidget() {
                             )
                         )
                     }
-                    Spacer(modifier = GlanceModifier.height(10.dp))
-                    MetricBar(label = "Battery", valueText = "${snap.batteryPercent}%", progress = snap.batteryPercent / 100f)
-                    Spacer(modifier = GlanceModifier.height(8.dp))
-                    MetricBar(label = "RAM", valueText = "${snap.ramPercent}%", progress = snap.ramPercent / 100f)
-                    Spacer(modifier = GlanceModifier.height(8.dp))
-                    MetricBar(label = "Storage", valueText = "${snap.storageFreeGb} GB free", progress = snap.storagePercent / 100f)
+                    Spacer(modifier = GlanceModifier.height(14.dp))
+                    MetricBar("Battery", "${snap.batteryPercent}%", snap.batteryPercent / 100f)
+                    Spacer(modifier = GlanceModifier.height(12.dp))
+                    MetricBar("RAM", "${snap.ramPercent}%", snap.ramPercent / 100f)
+                    Spacer(modifier = GlanceModifier.height(12.dp))
+                    MetricBar("Storage", "${snap.storageFreeGb} GB free", snap.storagePercent / 100f)
                 }
             }
         }
@@ -92,22 +93,22 @@ private fun MetricBar(label: String, valueText: String, progress: Float) {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
                 text = label,
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
                 modifier = GlanceModifier.defaultWeight()
             )
             Text(
                 text = valueText,
                 style = TextStyle(
                     color = GlanceTheme.colors.onSurface,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold
                 )
             )
         }
-        Spacer(modifier = GlanceModifier.height(4.dp))
+        Spacer(modifier = GlanceModifier.height(5.dp))
         LinearProgressIndicator(
             progress = progress.coerceIn(0f, 1f),
-            modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(4.dp),
+            modifier = GlanceModifier.fillMaxWidth().height(10.dp).cornerRadius(5.dp),
             color = GlanceTheme.colors.primary,
             backgroundColor = GlanceTheme.colors.surfaceVariant
         )

@@ -43,50 +43,51 @@ class HydrationHabitWidget : GlanceAppWidget() {
 
         provideContent {
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.secondaryContainer.getColor(context)
                 Column(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(24.dp)
-                        .background(GlanceTheme.colors.secondaryContainer)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Water Intake",
+                        text = "Water",
                         style = TextStyle(
                             color = GlanceTheme.colors.onSecondaryContainer,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
                     )
-                    Spacer(modifier = GlanceModifier.height(4.dp))
+                    Spacer(modifier = GlanceModifier.height(2.dp))
                     Text(
-                        text = "${settings.waterCount} / ${settings.waterGoal} cups",
+                        text = "${settings.waterCount}/${settings.waterGoal}",
                         style = TextStyle(
                             color = GlanceTheme.colors.onSecondaryContainer,
-                            fontSize = 22.sp,
+                            fontSize = 26.sp,
                             fontWeight = FontWeight.Bold
                         )
                     )
                     Spacer(modifier = GlanceModifier.height(8.dp))
                     LinearProgressIndicator(
                         progress = progress,
-                        modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(4.dp),
+                        modifier = GlanceModifier.fillMaxWidth().height(9.dp).cornerRadius(5.dp),
                         color = GlanceTheme.colors.primary,
                         backgroundColor = GlanceTheme.colors.surface
                     )
-                    Spacer(modifier = GlanceModifier.height(10.dp))
+                    Spacer(modifier = GlanceModifier.height(12.dp))
                     Row(modifier = GlanceModifier.fillMaxWidth()) {
                         Button(
-                            text = "-1",
+                            text = "−",
                             onClick = actionRunCallback<RemoveWaterAction>(),
-                            modifier = GlanceModifier.defaultWeight()
+                            modifier = GlanceModifier.defaultWeight().height(40.dp)
                         )
                         Spacer(modifier = GlanceModifier.width(8.dp))
                         Button(
-                            text = "+1 Cup",
+                            text = "+",
                             onClick = actionRunCallback<AddWaterAction>(),
-                            modifier = GlanceModifier.defaultWeight()
+                            modifier = GlanceModifier.defaultWeight().height(40.dp)
                         )
                     }
                 }

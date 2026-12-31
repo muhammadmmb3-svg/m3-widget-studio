@@ -44,11 +44,12 @@ class FocusTimerWidget : GlanceAppWidget() {
 
         provideContent {
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.surface.getColor(context)
                 Column(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(24.dp)
-                        .background(GlanceTheme.colors.surface)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -69,7 +70,7 @@ class FocusTimerWidget : GlanceAppWidget() {
                                 text = "${settings.focusMinutes}:00",
                                 style = TextStyle(
                                     color = GlanceTheme.colors.onSurface,
-                                    fontSize = 28.sp,
+                                    fontSize = 30.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                             )
@@ -88,7 +89,7 @@ class FocusTimerWidget : GlanceAppWidget() {
                                 onClick = actionRunCallback<SetFocusPresetAction>(
                                     actionParametersOf(PRESET_MIN_KEY to mins)
                                 ),
-                                modifier = GlanceModifier.defaultWeight()
+                                modifier = GlanceModifier.defaultWeight().height(38.dp)
                             )
                         }
                     }

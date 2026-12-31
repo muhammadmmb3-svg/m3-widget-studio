@@ -44,11 +44,12 @@ class QuickTodoWidget : GlanceAppWidget() {
 
         provideContent {
             PulseGlanceTheme.Apply(settings.palette) {
+                val bg = GlanceTheme.colors.surface.getColor(context)
                 Column(
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .cornerRadius(24.dp)
-                        .background(GlanceTheme.colors.surface)
+                        .cornerRadius(settings.cornerRadiusDp.dp)
+                        .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .padding(16.dp)
                 ) {
                     Row(modifier = GlanceModifier.fillMaxWidth()) {
@@ -66,7 +67,7 @@ class QuickTodoWidget : GlanceAppWidget() {
                             style = TextStyle(
                                 color = GlanceTheme.colors.primary,
                                 fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium
+                                fontWeight = FontWeight.Bold
                             )
                         )
                     }
