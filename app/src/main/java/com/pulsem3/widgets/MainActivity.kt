@@ -98,7 +98,9 @@ import com.pulsem3.widgets.data.WeatherService
 import com.pulsem3.widgets.data.WidgetRepository
 import com.pulsem3.widgets.data.WidgetSettings
 import com.pulsem3.widgets.ui.theme.PulseM3Theme
+import com.pulsem3.widgets.widgets.ExpressiveCanvas
 import com.pulsem3.widgets.widgets.PulseGlanceTheme
+import androidx.compose.ui.graphics.toArgb
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -412,12 +414,16 @@ private fun WidgetsTab(
                         )
                     }
                     Text(
-                        "v3.0",
+                        "v3.1",
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
+        }
+
+        item {
+            ExpressivePreviewStrip(batteryPercent = snap.batteryPercent, isCharging = snap.isCharging)
         }
 
         items(widgetCatalog.size) { index ->
@@ -909,4 +915,78 @@ private fun BannerAdBar() {
             }
         }
     )
+}
+
+@Composable
+private fun ExpressivePreviewStrip(batteryPercent: Int, isCharging: Boolean) {
+    val primary = MaterialTheme.colorScheme.primary.toArgb()
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer.toArgb()
+    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer.toArgb()
+    val surface = MaterialTheme.colorScheme.surfaceContainerHigh.toArgb()
+    val onSurface = MaterialTheme.colorScheme.onSurface.toArgb()
+    val secondary = MaterialTheme.colorScheme.secondary.toArgb()
+
+    val scallopBmp = remember(primary, primaryContainer, onPrimaryContainer, secondary) {
+        ExpressiveCanvas.drawScallopClock(
+            bgColor = primaryContainer,
+            hourHandColor = primary,
+            minuteHandColor = onPrimaryContainer,
+            accentDotColor = secondary,
+            textColor = onPrimaryContainer,
+            sizePx = 320
+        )
+    }
+    val ringBmp = remember(batteryPercent, isCharging, primary, primaryContainer, surface, onSurface) {
+        ExpressiveCanvas.drawBatteryRing(
+            percent = batteryPercent,
+            isCharging = isCharging,
+            ringColor = primary,
+            trackColor = primaryContainer,
+            coreColor = surface,
+            textColor = onSurface,
+            sizePx = 320
+        )
+    }
+    val dateBmp = remember(surface, onSurface, primary) {
+        ExpressiveCanvas.drawDotMatrixDate(
+            bgColor = surface,
+            dotColor = onSurface,
+            labelColor = primary,
+            sizePx = 320
+        )
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        PreviewSquareTile(bmp = scallopBmp, label = "Scallop Clock", modifier = Modifier.weight(1f))
+        PreviewSquareTile(bmp = ringBmp, label = "Battery Ring", modifier = Modifier.weight(1f))
+        PreviewSquareTile(bmp = dateBmp, label = "Dot Date", modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun PreviewSquareTile(bmp: Bitmap, label: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)
+        )
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                bitmap = bmp.asImageBitmap(),
+                contentDescription = label,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
 }

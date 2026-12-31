@@ -6,10 +6,12 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.LocalSize
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.cornerRadius
@@ -36,6 +38,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 class TallClockWidget : GlanceAppWidget() {
+
+    override val sizeMode: SizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val settings = WidgetRepository(context).settingsFlow.first()
         val now = LocalTime.now()
@@ -44,6 +49,12 @@ class TallClockWidget : GlanceAppWidget() {
         val badge = SystemMetrics.formatAmPm(settings.use24HourClock)
 
         provideContent {
+            val size = LocalSize.current
+            val side = minOf(size.width.value, size.height.value).coerceIn(100f, 340f)
+            val hrSp = (side * 0.42f).sp
+            val minSp = (side * 0.25f).sp
+            val badgeSp = (side * 0.085f).coerceIn(10f, 16f).sp
+
             PulseGlanceTheme.Apply(settings.palette) {
                 val baseBg = GlanceTheme.colors.surface.getColor(context)
                 val bg = PulseGlanceTheme.translucent(baseBg, settings.opacityPercent)
@@ -54,7 +65,7 @@ class TallClockWidget : GlanceAppWidget() {
                         .background(bg)
                         .cornerRadius(settings.cornerRadiusDp.dp)
                         .clickable(actionRunCallback<ToggleTallClock24hAction>())
-                        .padding(14.dp),
+                        .padding(12.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -62,7 +73,7 @@ class TallClockWidget : GlanceAppWidget() {
                             text = hh,
                             style = TextStyle(
                                 color = GlanceTheme.colors.onSurface,
-                                fontSize = 60.sp,
+                                fontSize = hrSp,
                                 fontWeight = FontWeight.Bold
                             )
                         )
@@ -72,7 +83,7 @@ class TallClockWidget : GlanceAppWidget() {
                                 text = mm,
                                 style = TextStyle(
                                     color = GlanceTheme.colors.primary,
-                                    fontSize = 36.sp,
+                                    fontSize = minSp,
                                     fontWeight = FontWeight.Bold
                                 )
                             )
@@ -81,14 +92,14 @@ class TallClockWidget : GlanceAppWidget() {
                                 modifier = GlanceModifier
                                     .background(GlanceTheme.colors.primaryContainer)
                                     .cornerRadius(99.dp)
-                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                                    .padding(horizontal = 9.dp, vertical = 3.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = badge,
                                     style = TextStyle(
                                         color = GlanceTheme.colors.onPrimaryContainer,
-                                        fontSize = 11.sp,
+                                        fontSize = badgeSp,
                                         fontWeight = FontWeight.Bold
                                     )
                                 )
