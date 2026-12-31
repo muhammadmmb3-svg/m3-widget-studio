@@ -639,7 +639,7 @@ private fun SkinPreviewDialog(fileName: String, onDismiss: () -> Unit, onApply: 
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Add "M3 Gallery Skin" on your home screen & stretch to any shape!",
+                    "Add M3 Gallery Skin on your home screen & stretch to any shape!",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
