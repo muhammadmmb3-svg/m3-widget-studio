@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".PulseApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.M3WidgetStudio">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.M3WidgetStudio">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 1. Clock & Date Widget -->
+        <receiver
+            android:name=".widgets.ClockDateWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/clock_date_widget_info" />
+        </receiver>
+
+        <!-- 2. Battery & System Stats Widget -->
+        <receiver
+            android:name=".widgets.BatterySystemWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_battery_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/battery_system_widget_info" />
+        </receiver>
+
+        <!-- 3. Hydration Tracker Widget -->
+        <receiver
+            android:name=".widgets.HydrationHabitWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_hydration_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hydration_habit_widget_info" />
+        </receiver>
+
+        <!-- 4. Quick To-Do Checklist Widget -->
+        <receiver
+            android:name=".widgets.QuickTodoWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_todo_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_todo_widget_info" />
+        </receiver>
+
+        <!-- 5. Sticky Note Widget -->
+        <receiver
+            android:name=".widgets.StickyNoteWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_note_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sticky_note_widget_info" />
+        </receiver>
+
+        <!-- 6. Focus Pomodoro Timer Widget -->
+        <receiver
+            android:name=".widgets.FocusTimerWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_focus_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/focus_timer_widget_info" />
+        </receiver>
+
+    </application>
+</manifest>
