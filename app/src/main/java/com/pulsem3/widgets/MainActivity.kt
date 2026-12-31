@@ -163,6 +163,12 @@ private fun prettyName(fileName: String): String =
         .joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
 
 private val liveWidgets = listOf(
+    LiveWidgetInfo("Cookie Analog Clock", "2×2+", "Flat 2D cookie dial • Zero-lag AnalogClock", WidgetCategory.CLOCKS, "🍪"),
+    LiveWidgetInfo("Arch Analog Clock", "2×2+", "Flat 2D arch frame • Zero-lag AnalogClock", WidgetCategory.CLOCKS, "🏛️"),
+    LiveWidgetInfo("Pill Digital Clock", "4×1+", "Flat 2D pill • Zero-lag TextClock", WidgetCategory.CLOCKS, "💊"),
+    LiveWidgetInfo("Chai Tracker", "2×2+", "1-tap −/+ cups counter • Pure flat 2D", WidgetCategory.WELLNESS, "☕"),
+    LiveWidgetInfo("Live Moon Phase", "2×2+", "Real lunar phase & illumination %", WidgetCategory.SYSTEM, "🌕"),
+    LiveWidgetInfo("Prayer Times", "4×2+", "Live next prayer countdown card", WidgetCategory.PLANNING, "🕌"),
     LiveWidgetInfo("Search Pill", "4×1+", "Native M3 web search pill • Reflows cleanly", WidgetCategory.CONTROLS, "🔍"),
     LiveWidgetInfo("Quick Settings Tiles", "4×1+", "Wi-Fi, Bluetooth, Sound & Display shortcuts", WidgetCategory.CONTROLS, "⚡"),
     LiveWidgetInfo("M3 Smart Live Card", "2×2+", "Adaptive live card • Material You colors", WidgetCategory.CONTROLS, "✨"),
@@ -450,7 +456,7 @@ private fun CategorizedWidgetsTab(
                     color = selectedCat.accent
                 )
                 Text(
-                    "${liveWidgets.size} live native widgets • Zero PNGs • Material You",
+                    "${liveWidgets.size} live native widgets • Pure Flat 2D • Live Material You",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

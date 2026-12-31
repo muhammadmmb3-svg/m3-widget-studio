@@ -1,1 +1,10 @@
-<resources><string name="cw_stacked">Stacked clock</string><string name="cw_digital">Digital clock</string><string name="cw_date">Date and time</string><string name="cw_world">World clock</string><string name="cw_analog">Analog clock</string></resources>
+<resources>
+    <string name="cw_stacked">Stacked clock</string>
+    <string name="cw_digital">Digital clock</string>
+    <string name="cw_date">Date and time</string>
+    <string name="cw_world">World clock</string>
+    <string name="cw_analog">Analog clock</string>
+    <string name="cw_cookie">Cookie Analog Clock</string>
+    <string name="cw_arch">Arch Analog Clock</string>
+    <string name="cw_pill">Pill Digital Clock</string>
+</resources>

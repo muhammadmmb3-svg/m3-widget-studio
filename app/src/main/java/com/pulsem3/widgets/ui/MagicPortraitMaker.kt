@@ -244,7 +244,7 @@ private fun renderMagicPortrait(
     // 3. Soft outer translucent glass halo
     val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = rimColor
-        alpha = 62
+        alpha = 0
         style = Paint.Style.FILL
     }
     canvas.save()
@@ -255,7 +255,7 @@ private fun renderMagicPortrait(
     // 4. Subtle offset depth shadow
     val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = AndroidColor.BLACK
-        alpha = 85
+        alpha = 0
         style = Paint.Style.FILL
     }
     canvas.save()
@@ -340,7 +340,7 @@ fun MagicPortraitTab(padding: PaddingValues) {
     var selectedShape by remember { mutableStateOf(PortraitShape.ARCH) }
     var selectedPaletteIdx by remember { mutableIntStateOf(0) }
     var shapeScale by remember { mutableFloatStateOf(0.55f) }
-    var showSoftGlow by remember { mutableStateOf(true) }
+    var showSoftGlow by remember { mutableStateOf(false) }
     var showClockOverlay by remember { mutableStateOf(true) }
 
     val palette = portraitPalettes[selectedPaletteIdx]
@@ -442,7 +442,7 @@ fun MagicPortraitTab(padding: PaddingValues) {
                     color = accentColor
                 )
                 Text(
-                    "Pixel-style radiant lock screen • Shape + Glow + Depth",
+                    "Pure flat 2D Magic Portrait • Expressive Shape + Clean Color",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

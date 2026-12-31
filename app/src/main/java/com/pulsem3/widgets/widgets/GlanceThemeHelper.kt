@@ -119,5 +119,8 @@ object PulseGlanceTheme {
         StorageRamWidget().updateAll(context)
         QuoteCardWidget().updateAll(context)
         WorldClockWidget().updateAll(context)
+        ChaiTrackerWidget().updateAll(context)
+        MoonPhaseWidget().updateAll(context)
+        PrayerTimesWidget().updateAll(context)
     }
 }

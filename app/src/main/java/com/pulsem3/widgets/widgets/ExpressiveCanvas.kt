@@ -43,19 +43,7 @@ object ExpressiveCanvas {
         paint.color = cardBgColor
         canvas.drawPath(cardPath, paint)
 
-        // Subtle Material You corner tonal glow
-        canvas.save()
-        canvas.clipPath(cardPath)
-        val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = RadialGradient(
-                sizePx * 0.85f, sizePx * 0.14f, sizePx * 0.55f,
-                withAlpha(glowColor, 90),
-                withAlpha(glowColor, 0),
-                Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawCircle(sizePx * 0.85f, sizePx * 0.14f, sizePx * 0.55f, glow)
-        canvas.restore()
+        // Pure flat 2D Material 3 Expressive surface (zero glass/glow)
     }
 
     /** Flagship Scallop Analog Clock matching 001-analog-clock style — 100% LIVE time & adaptive! */

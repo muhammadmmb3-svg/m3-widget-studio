@@ -19,4 +19,7 @@
     <string name="widget_storage_ram_label">Live Storage &amp; RAM (4x2)</string>
     <string name="widget_quote_card_label">Daily Quote (4x2)</string>
     <string name="widget_world_clock_label">World Clock (4x2)</string>
+    <string name="widget_chai_label">Chai Tracker (2x2)</string>
+    <string name="widget_moon_label">Live Moon Phase (2x2)</string>
+    <string name="widget_prayer_label">Prayer Times (4x2)</string>
 </resources>

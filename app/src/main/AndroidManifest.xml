@@ -7,9 +7,9 @@
     <application
         android:name=".PulseApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_art"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_art"
         android:supportsRtl="true"
         android:theme="@style/Theme.M3WidgetStudio">
 
@@ -145,6 +145,32 @@
         <receiver android:name="widgets.clocks.AnalogClock" android:exported="true" android:label="@string/cw_analog">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_analog_info" />
+        </receiver>
+
+
+        <receiver android:name="widgets.clocks.CookieAnalogClock" android:exported="true" android:label="@string/cw_cookie">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_cookie_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.ArchAnalogClock" android:exported="true" android:label="@string/cw_arch">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_arch_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.PillDigitalClock" android:exported="true" android:label="@string/cw_pill">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_pill_info" />
+        </receiver>
+        <receiver android:name=".widgets.ChaiTrackerWidgetReceiver" android:exported="true" android:label="@string/widget_chai_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/chai_tracker_widget_info" />
+        </receiver>
+        <receiver android:name=".widgets.MoonPhaseWidgetReceiver" android:exported="true" android:label="@string/widget_moon_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/moon_phase_widget_info" />
+        </receiver>
+        <receiver android:name=".widgets.PrayerTimesWidgetReceiver" android:exported="true" android:label="@string/widget_prayer_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/prayer_times_widget_info" />
         </receiver>
 
     </application>
