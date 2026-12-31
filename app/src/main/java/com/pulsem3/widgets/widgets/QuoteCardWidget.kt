@@ -57,7 +57,7 @@ class QuoteCardWidget : GlanceAppWidget() {
                         .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .clickable(actionStartActivity<MainActivity>())
                         .padding(16.dp),
-                    verticalArrangement = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = "QUOTE OF THE DAY",

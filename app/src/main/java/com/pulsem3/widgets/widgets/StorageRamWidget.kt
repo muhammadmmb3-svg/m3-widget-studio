@@ -64,7 +64,7 @@ class StorageRamWidget : GlanceAppWidget() {
                         .background(PulseGlanceTheme.translucent(bg, settings.opacityPercent))
                         .clickable(actionStartActivity<MainActivity>())
                         .padding(14.dp),
-                    verticalArrangement = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = "DEVICE HEALTH",

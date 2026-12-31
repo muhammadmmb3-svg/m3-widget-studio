@@ -42,7 +42,7 @@ class WorldClockWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val settings = WidgetRepository(context).settingsFlow.first()
         val now = Date()
-        val pattern = if (settings.use24Hour) "HH:mm" else "h:mm a"
+        val pattern = if (settings.use24HourClock) "HH:mm" else "h:mm a"
         val localFmt = SimpleDateFormat(pattern, Locale.getDefault())
         val utcFmt = SimpleDateFormat(pattern, Locale.getDefault()).apply {
             timeZone = TimeZone.getTimeZone("UTC")
