@@ -14,6 +14,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,18 +34,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Portrait
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.Widgets
-import androidx.compose.material.icons.filled.Portrait
-import com.pulsem3.widgets.ui.MagicPortraitTab
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -76,6 +76,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -97,10 +98,12 @@ import com.pulsem3.widgets.data.SystemMetrics
 import com.pulsem3.widgets.data.WeatherService
 import com.pulsem3.widgets.data.WidgetRepository
 import com.pulsem3.widgets.data.WidgetSettings
+import com.pulsem3.widgets.ui.MagicPortraitTab
 import com.pulsem3.widgets.ui.theme.PulseM3Theme
 import com.pulsem3.widgets.widgets.ExpressiveCanvas
+import com.pulsem3.widgets.widgets.GallerySkinWidget
 import com.pulsem3.widgets.widgets.PulseGlanceTheme
-import androidx.compose.ui.graphics.toArgb
+import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -115,47 +118,71 @@ class MainActivity : ComponentActivity() {
             val settings by repo.settingsFlow.collectAsState(initial = WidgetSettings())
 
             PulseM3Theme(preset = settings.palette) {
-                PulseAppShell(repo = repo, settings = settings)
+                PulseGalaxyShell(repo = repo, settings = settings)
             }
         }
     }
 }
 
-private data class WidgetCatalogItem(
-    val title: String,
-    val grid: String,
-    val subtitle: String,
-    val isExpressive: Boolean = false
-)
+private enum class WidgetCategory(val label: String) {
+    ALL("All"),
+    LIVE("Live"),
+    CLOCKS("Clocks"),
+    WEATHER("Weather"),
+    BATTERY("Battery"),
+    CALENDAR("Calendar"),
+    WELLNESS("Wellness"),
+    NOTES("Notes"),
+    CONTROLS("Controls"),
+    LIFESTYLE("Lifestyle")
+}
 
-private val widgetCatalog = listOf(
-    WidgetCatalogItem("Scallop Analog Clock", "2x2", "Organic 12-lobe dial with live hands & date", true),
-    WidgetCatalogItem("Tall Expressive Clock", "2x2", "Bold stacked time + AM/PM pill badge", true),
-    WidgetCatalogItem("Battery Ring", "2x2", "Thick circular charge arc + charging bolt", true),
-    WidgetCatalogItem("Dot-Matrix Date", "2x2", "Crisp dot-matrix day card with month", true),
-    WidgetCatalogItem("Live Weather", "4x2", "Open-Meteo live temp, range & condition", true),
-    WidgetCatalogItem("Clock & Date", "4x2", "Wide digital clock, tap to toggle 12/24h"),
-    WidgetCatalogItem("Battery & System", "4x2", "Battery, RAM & free storage progress bars"),
-    WidgetCatalogItem("Hydration Tracker", "2x2", "1-tap -1 / +1 water cups counter"),
-    WidgetCatalogItem("7-Day Habit Streak", "4x2", "Interactive dot streak with today toggle"),
-    WidgetCatalogItem("Quick To-Do", "4x2", "Tap items to check off right on home screen"),
-    WidgetCatalogItem("Sticky Note", "2x2", "Custom pinned reminder note"),
-    WidgetCatalogItem("Focus Timer", "2x2", "Tap to start/pause Pomodoro focus block")
-)
+private fun categoryForFile(fileName: String): WidgetCategory {
+    val slug = fileName.removeSuffix(".png").substringAfter("-")
+    return when {
+        slug.contains("analog") || slug.contains("digital") || slug.startsWith("date") -> WidgetCategory.CLOCKS
+        slug.contains("weather") -> WidgetCategory.WEATHER
+        slug.contains("battery") || slug.contains("storage") -> WidgetCategory.BATTERY
+        slug.contains("calendar") || slug.contains("agenda") || slug.contains("countdown") || slug.contains("focus") -> WidgetCategory.CALENDAR
+        slug.contains("steps") || slug.contains("water") || slug.contains("sleep") || slug.contains("heart") -> WidgetCategory.WELLNESS
+        slug.contains("notes") || slug.contains("reminder") || slug.contains("quote") -> WidgetCategory.NOTES
+        slug.contains("music") || slug.contains("search") || slug.contains("toggle") || slug.contains("quick") || slug.contains("app-shortcut") -> WidgetCategory.CONTROLS
+        else -> WidgetCategory.LIFESTYLE
+    }
+}
 
-private fun prettyWallpaperName(fileName: String): String =
+private fun prettyName(fileName: String): String =
     fileName.removeSuffix(".png")
         .substringAfter("-")
         .replace("-", " ")
         .split(" ")
         .joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
 
+private data class LiveWidgetInfo(val title: String, val grid: String, val subtitle: String)
+
+private val liveWidgets = listOf(
+    LiveWidgetInfo("M3 Gallery Skin", "2×2+", "Shows any of the 104 designs • Lawnchair stretch"),
+    LiveWidgetInfo("Scallop Analog Clock", "2×2+", "12-lobe dial • Live hands • Strict FillBounds"),
+    LiveWidgetInfo("Tall Expressive Clock", "2×2+", "Bold stacked time • Tap for 12/24h"),
+    LiveWidgetInfo("Battery Ring", "2×2+", "Live charge arc • Wide pill or square stretch"),
+    LiveWidgetInfo("Dot-Matrix Date", "2×2+", "Crisp dot-matrix day card • Strict FillBounds"),
+    LiveWidgetInfo("Live Weather", "4×2+", "Open-Meteo live temp & condition"),
+    LiveWidgetInfo("Clock & Date", "4×2+", "Wide digital clock • Tap for 12/24h"),
+    LiveWidgetInfo("Battery & System", "4×2+", "Battery, RAM & storage bars"),
+    LiveWidgetInfo("Hydration Tracker", "2×2+", "1-tap -1 / +1 water cups counter"),
+    LiveWidgetInfo("7-Day Habit Streak", "4×2+", "Interactive dot streak tracker"),
+    LiveWidgetInfo("Quick To-Do", "4×2+", "Tap tasks to check off on home screen"),
+    LiveWidgetInfo("Sticky Note", "2×2+", "Custom pinned reminder note"),
+    LiveWidgetInfo("Focus Timer", "2×2+", "Start/pause Pomodoro focus block")
+)
+
 @Composable
-private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
+private fun PulseGalaxyShell(repo: WidgetRepository, settings: WidgetSettings) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var tab by remember { mutableIntStateOf(0) }
     var previewWallpaper by remember { mutableStateOf<String?>(null) }
+    var previewSkin by remember { mutableStateOf<String?>(null) }
 
     val wallpaperFiles = remember {
         try {
@@ -164,15 +191,20 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
             emptyList()
         }
     }
+    val skinFiles = remember {
+        try {
+            context.assets.list("widget_catalog")?.filter { it.endsWith(".png") }?.sorted().orEmpty()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
 
-    // Optional background bitmap when AppBgMode.WALLPAPER is active
     val appBgBitmap by produceState<Bitmap?>(initialValue = null, settings.appBgMode, settings.selectedWallpaper) {
         value = if (settings.appBgMode == AppBgMode.WALLPAPER) {
             withContext(Dispatchers.IO) {
                 try {
                     context.assets.open("wallpapers/${settings.selectedWallpaper}").use { stream ->
-                        val opts = BitmapFactory.Options().apply { inSampleSize = 4 }
-                        BitmapFactory.decodeStream(stream, null, opts)
+                        BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 4 })
                     }
                 } catch (_: Exception) {
                     null
@@ -181,7 +213,6 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
         } else null
     }
 
-    // Rewarded Ad state
     var rewardedAd by remember { mutableStateOf<RewardedAd?>(null) }
     var adLoading by remember { mutableStateOf(false) }
     fun loadRewarded() {
@@ -244,7 +275,7 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
                         containerColor = if (settings.appBgMode == AppBgMode.AMOLED)
                             Color(0xFF0A0A0A)
                         else
-                            MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f)
+                            MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f)
                     ) {
                         NavigationBarItem(
                             selected = tab == 0,
@@ -256,7 +287,7 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
                             selected = tab == 1,
                             onClick = { tab = 1 },
                             icon = { Icon(Icons.Filled.Wallpaper, contentDescription = null) },
-                            label = { Text("Walls (${wallpaperFiles.size})") }
+                            label = { Text("Walls") }
                         )
                         NavigationBarItem(
                             selected = tab == 2,
@@ -275,15 +306,17 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
             }
         ) { innerPadding ->
             when (tab) {
-                0 -> WidgetsTab(
+                0 -> CategorizedWidgetsTab(
                     padding = innerPadding,
                     settings = settings,
+                    skinFiles = skinFiles,
+                    onSelectSkinPreview = { previewSkin = it },
                     onRefreshAll = {
                         scope.launch {
                             val snap = WeatherService.fetch(settings.weatherLat, settings.weatherLon)
                             if (snap != null) repo.saveWeather(snap)
                             PulseGlanceTheme.refreshAllWidgets(context)
-                            Toast.makeText(context, "Refreshed all 12 widgets!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "Refreshed all 13 widgets!", Toast.LENGTH_SHORT).show()
                         }
                     }
                 )
@@ -306,7 +339,7 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
                             ad.show(activity) {
                                 scope.launch {
                                     repo.incrementRewardUnlocks()
-                                    Toast.makeText(context, "Thanks for supporting Pulse M3!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Thanks for supporting M3 FOR GALAXY!", Toast.LENGTH_SHORT).show()
                                 }
                             }
                             rewardedAd = null
@@ -319,6 +352,22 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
                 )
             }
         }
+    }
+
+    if (previewSkin != null) {
+        SkinPreviewDialog(
+            fileName = previewSkin!!,
+            onDismiss = { previewSkin = null },
+            onApply = {
+                val chosen = previewSkin!!
+                scope.launch {
+                    repo.setSelectedWidgetSkin(chosen)
+                    GallerySkinWidget().updateAll(context)
+                    Toast.makeText(context, "Applied to M3 Gallery Skin widget!", Toast.LENGTH_SHORT).show()
+                }
+                previewSkin = null
+            }
+        )
     }
 
     if (previewWallpaper != null) {
@@ -349,140 +398,252 @@ private fun PulseAppShell(repo: WidgetRepository, settings: WidgetSettings) {
 }
 
 @Composable
-private fun WidgetsTab(
+private fun CategorizedWidgetsTab(
     padding: PaddingValues,
     settings: WidgetSettings,
+    skinFiles: List<String>,
+    onSelectSkinPreview: (String) -> Unit,
     onRefreshAll: () -> Unit
 ) {
-    val snap = SystemMetrics.readSnapshot(LocalContext.current)
-    LazyColumn(
-        contentPadding = PaddingValues(
-            start = 16.dp,
-            end = 16.dp,
-            top = padding.calculateTopPadding() + 14.dp,
-            bottom = padding.calculateBottomPadding() + 16.dp
-        ),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    val context = LocalContext.current
+    var selectedCat by remember { mutableStateOf(WidgetCategory.ALL) }
+    val snap = SystemMetrics.readSnapshot(context)
+
+    val filteredSkins = remember(skinFiles, selectedCat) {
+        when (selectedCat) {
+            WidgetCategory.ALL -> skinFiles
+            WidgetCategory.LIVE -> emptyList()
+            else -> skinFiles.filter { categoryForFile(it) == selectedCat }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(
+                top = padding.calculateTopPadding() + 10.dp,
+                bottom = padding.calculateBottomPadding()
+            )
     ) {
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        "Pulse M3 Widgets",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "12 resizable widgets • Strict 2×2 / 4×2 grids",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                IconButton(onClick = onRefreshAll) {
-                    Icon(Icons.Filled.Refresh, contentDescription = "Refresh all")
-                }
+        // Brand Header
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    "M3 FOR GALAXY",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 0.5.sp
+                )
+                Text(
+                    "${skinFiles.size} Expressive skins • 13 live resizable widgets",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(onClick = onRefreshAll) {
+                Icon(Icons.Filled.Refresh, contentDescription = "Refresh all")
             }
         }
 
-        item {
-            Card(
-                shape = RoundedCornerShape(settings.cornerRadiusDp.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+        Spacer(Modifier.height(8.dp))
+
+        // Horizontal Category Chips
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            WidgetCategory.entries.forEach { cat ->
+                val count = when (cat) {
+                    WidgetCategory.ALL -> skinFiles.size
+                    WidgetCategory.LIVE -> liveWidgets.size
+                    else -> skinFiles.count { categoryForFile(it) == cat }
+                }
+                FilterChip(
+                    selected = selectedCat == cat,
+                    onClick = { selectedCat = cat },
+                    label = { Text("${cat.label} ($count)") }
                 )
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        if (selectedCat == WidgetCategory.LIVE) {
+            LazyColumn(
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                item {
+                    ExpressivePreviewStrip(batteryPercent = snap.batteryPercent, isCharging = snap.isCharging)
+                }
+                items(liveWidgets.size) { i ->
+                    val w = liveWidgets[i]
+                    Card(
+                        shape = RoundedCornerShape(22.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f)
+                        )
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(w.title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                Text(w.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(99.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text(w.grid, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(filteredSkins, key = { it }) { fileName ->
+                    val thumb by produceState<Bitmap?>(initialValue = null, fileName) {
+                        value = withContext(Dispatchers.IO) {
+                            try {
+                                context.assets.open("widget_catalog/$fileName").use { stream ->
+                                    BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 2 })
+                                }
+                            } catch (_: Exception) {
+                                null
+                            }
+                        }
+                    }
+                    val isActive = fileName == settings.selectedWidgetSkin
+                    Card(
+                        shape = RoundedCornerShape(22.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(
+                                width = if (isActive) 2.5.dp else 0.dp,
+                                color = if (isActive) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                shape = RoundedCornerShape(22.dp)
+                            )
+                            .clickable { onSelectSkinPreview(fileName) }
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .aspectRatio(1f)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (thumb != null) {
+                                    Image(
+                                        bitmap = thumb!!.asImageBitmap(),
+                                        contentDescription = prettyName(fileName),
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier.fillMaxSize().padding(4.dp)
+                                    )
+                                }
+                                if (isActive) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .padding(6.dp)
+                                            .size(22.dp)
+                                            .clip(RoundedCornerShape(99.dp))
+                                            .background(MaterialTheme.colorScheme.primary),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Text(prettyName(fileName), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(categoryForFile(fileName).label, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SkinPreviewDialog(fileName: String, onDismiss: () -> Unit, onApply: () -> Unit) {
+    val context = LocalContext.current
+    val bmp by produceState<Bitmap?>(initialValue = null, fileName) {
+        value = withContext(Dispatchers.IO) {
+            try {
+                context.assets.open("widget_catalog/$fileName").use { BitmapFactory.decodeStream(it) }
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(shape = RoundedCornerShape(28.dp)) {
+            Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text(
-                            "${SystemMetrics.formatTime(settings.use24HourClock)} ${SystemMetrics.formatAmPm(settings.use24HourClock)}",
-                            fontSize = 26.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Text(
-                            "${settings.weatherCity}: ${settings.weatherTempC?.let { "$it°C" } ?: "Tap refresh"} • Battery ${snap.batteryPercent}%",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
+                        Text(prettyName(fileName), fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                        Text(categoryForFile(fileName).label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
-                    Text(
-                        "v3.1",
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    IconButton(onClick = onDismiss) { Icon(Icons.Filled.Close, contentDescription = "Close") }
                 }
-            }
-        }
-
-        item {
-            ExpressivePreviewStrip(batteryPercent = snap.batteryPercent, isCharging = snap.isCharging)
-        }
-
-        items(widgetCatalog.size) { index ->
-            val item = widgetCatalog[index]
-            Card(
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f)
-                )
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                Spacer(Modifier.height(10.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(item.title, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                            if (item.isExpressive) {
-                                Spacer(Modifier.width(6.dp))
-                                Icon(
-                                    Icons.Filled.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                            }
-                        }
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            item.subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(99.dp))
-                            .background(MaterialTheme.colorScheme.primaryContainer)
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            item.grid,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                    if (bmp != null) {
+                        Image(
+                            bitmap = bmp!!.asImageBitmap(),
+                            contentDescription = prettyName(fileName),
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize().padding(8.dp)
                         )
                     }
                 }
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = onApply, modifier = Modifier.fillMaxWidth()) {
+                    Text("Apply to M3 Gallery Skin Widget")
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Add "M3 Gallery Skin" on your home screen & stretch to any shape!",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-        }
-
-        item {
-            Text(
-                "Tip: Long-press your home screen → Widgets → Pulse M3 Widgets to add any widget. All 12 are freely resizable!",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
-            )
         }
     }
 }
@@ -505,16 +666,8 @@ private fun WallpapersTab(
                 bottom = padding.calculateBottomPadding()
             )
     ) {
-        Text(
-            "Expressive Wallpapers",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            "${files.size} QHD+ Material 3 Expressive walls • Tap to preview & apply",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Text("Expressive Wallpapers", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("${files.size} QHD+ wallpapers • Tap to preview & apply", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(10.dp))
 
         LazyVerticalGrid(
@@ -528,8 +681,7 @@ private fun WallpapersTab(
                     value = withContext(Dispatchers.IO) {
                         try {
                             context.assets.open("wallpapers/$fileName").use { stream ->
-                                val opts = BitmapFactory.Options().apply { inSampleSize = 6 }
-                                BitmapFactory.decodeStream(stream, null, opts)
+                                BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 6 })
                             }
                         } catch (_: Exception) {
                             null
@@ -543,53 +695,14 @@ private fun WallpapersTab(
                         .aspectRatio(9f / 16f)
                         .clip(RoundedCornerShape(20.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                        .border(
-                            width = if (isSelected) 3.dp else 0.dp,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                            shape = RoundedCornerShape(20.dp)
-                        )
+                        .border(if (isSelected) 3.dp else 0.dp, if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(20.dp))
                         .clickable { onOpenPreview(fileName) }
                 ) {
                     if (thumb != null) {
-                        Image(
-                            bitmap = thumb!!.asImageBitmap(),
-                            contentDescription = prettyWallpaperName(fileName),
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        Image(bitmap = thumb!!.asImageBitmap(), contentDescription = prettyName(fileName), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                     }
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .fillMaxWidth()
-                            .background(Color.Black.copy(alpha = 0.45f))
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            prettyWallpaperName(fileName),
-                            color = Color.White,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1
-                        )
-                    }
-                    if (isSelected) {
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(8.dp)
-                                .size(24.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .background(MaterialTheme.colorScheme.primary),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+                    Box(modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 10.dp, vertical = 6.dp)) {
+                        Text(prettyName(fileName), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                     }
                 }
             }
@@ -609,8 +722,7 @@ private fun WallpaperPreviewDialog(
         value = withContext(Dispatchers.IO) {
             try {
                 context.assets.open("wallpapers/$fileName").use { stream ->
-                    val opts = BitmapFactory.Options().apply { inSampleSize = 2 }
-                    BitmapFactory.decodeStream(stream, null, opts)
+                    BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 2 })
                 }
             } catch (_: Exception) {
                 null
@@ -618,62 +730,28 @@ private fun WallpaperPreviewDialog(
         }
     }
 
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
             if (fullPreview != null) {
-                Image(
-                    bitmap = fullPreview!!.asImageBitmap(),
-                    contentDescription = prettyWallpaperName(fileName),
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
+                Image(bitmap = fullPreview!!.asImageBitmap(), contentDescription = prettyName(fileName), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             IconButton(
                 onClick = onDismiss,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 40.dp, end = 16.dp)
-                    .clip(RoundedCornerShape(99.dp))
-                    .background(Color.Black.copy(alpha = 0.55f))
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 16.dp).clip(RoundedCornerShape(99.dp)).background(Color.Black.copy(alpha = 0.55f))
             ) {
                 Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
             }
-
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .background(Color.Black.copy(alpha = 0.70f))
-                    .padding(16.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.72f)).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    prettyWallpaperName(fileName),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
-                )
+                Text(prettyName(fileName), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    Button(
-                        onClick = { onApply(WallpaperManager.FLAG_SYSTEM) },
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Home") }
-                    Button(
-                        onClick = { onApply(WallpaperManager.FLAG_LOCK) },
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Lock") }
-                    Button(
-                        onClick = { onApply(WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK) },
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Both") }
+                    Button(onClick = { onApply(WallpaperManager.FLAG_SYSTEM) }, modifier = Modifier.weight(1f)) { Text("Home") }
+                    Button(onClick = { onApply(WallpaperManager.FLAG_LOCK) }, modifier = Modifier.weight(1f)) { Text("Lock") }
+                    Button(onClick = { onApply(WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK) }, modifier = Modifier.weight(1f)) { Text("Both") }
                 }
-                OutlinedButton(
-                    onClick = onUseAsAppBg,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                OutlinedButton(onClick = onUseAsAppBg, modifier = Modifier.fillMaxWidth()) {
                     Text("Use as App Background", color = Color.White)
                 }
             }
@@ -687,11 +765,8 @@ private suspend fun applyWallpaperFromAssets(context: android.content.Context, f
             val wm = WallpaperManager.getInstance(context)
             context.assets.open("wallpapers/$fileName").use { stream ->
                 val bmp = BitmapFactory.decodeStream(stream) ?: return@withContext false
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    wm.setBitmap(bmp, null, true, flags)
-                } else {
-                    wm.setBitmap(bmp)
-                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) wm.setBitmap(bmp, null, true, flags)
+                else wm.setBitmap(bmp)
                 bmp.recycle()
             }
             true
@@ -728,8 +803,6 @@ private fun StudioTab(
         item {
             Text("Customization Studio", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
-
-        // App Background Mode (AMOLED / Solid / Gradient / Wallpaper)
         item {
             Card(shape = RoundedCornerShape(24.dp)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -754,8 +827,6 @@ private fun StudioTab(
                 }
             }
         }
-
-        // Widget Palette & Sliders
         item {
             Card(shape = RoundedCornerShape(24.dp)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -788,11 +859,7 @@ private fun StudioTab(
                         onValueChangeFinished = { scope.launch { PulseGlanceTheme.refreshAllWidgets(context) } },
                         valueRange = 45f..100f
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Text("24-hour clock format")
                         Switch(
                             checked = settings.use24HourClock,
@@ -807,30 +874,13 @@ private fun StudioTab(
                 }
             }
         }
-
-        // Quick Note / Habit / City
         item {
             Card(shape = RoundedCornerShape(24.dp)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Widget Content", fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
-                        value = noteText,
-                        onValueChange = { noteText = it },
-                        label = { Text("Sticky Note text") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    OutlinedTextField(
-                        value = habitText,
-                        onValueChange = { habitText = it },
-                        label = { Text("Habit Streak label") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    OutlinedTextField(
-                        value = cityText,
-                        onValueChange = { cityText = it },
-                        label = { Text("Weather city label") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    OutlinedTextField(value = noteText, onValueChange = { noteText = it }, label = { Text("Sticky Note text") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(value = habitText, onValueChange = { habitText = it }, label = { Text("Habit Streak label") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(value = cityText, onValueChange = { cityText = it }, label = { Text("Weather city label") }, modifier = Modifier.fillMaxWidth())
                     Button(
                         onClick = {
                             scope.launch {
@@ -846,19 +896,12 @@ private fun StudioTab(
                 }
             }
         }
-
-        // Quick To-Do add
         item {
             Card(shape = RoundedCornerShape(24.dp)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Quick To-Do Widget", fontWeight = FontWeight.Bold)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedTextField(
-                            value = newTodo,
-                            onValueChange = { newTodo = it },
-                            label = { Text("Add task") },
-                            modifier = Modifier.weight(1f)
-                        )
+                        OutlinedTextField(value = newTodo, onValueChange = { newTodo = it }, label = { Text("Add task") }, modifier = Modifier.weight(1f))
                         Spacer(Modifier.width(8.dp))
                         IconButton(onClick = {
                             if (newTodo.isNotBlank()) {
@@ -868,37 +911,58 @@ private fun StudioTab(
                                     PulseGlanceTheme.refreshAllWidgets(context)
                                 }
                             }
-                        }) {
-                            Icon(Icons.Filled.Add, contentDescription = "Add")
-                        }
+                        }) { Icon(Icons.Filled.Add, contentDescription = "Add") }
                     }
                 }
             }
         }
-
-        // Rewarded Ad Support Card
         item {
-            Card(
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+            Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                Row(modifier = Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Support Pulse M3", fontWeight = FontWeight.Bold)
-                        Text(
-                            "Watch a short video ad • Unlocks: ${settings.rewardUnlocks}",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        Text("Support M3 FOR GALAXY", fontWeight = FontWeight.Bold)
+                        Text("Watch a short video ad • Unlocks: ${settings.rewardUnlocks}", style = MaterialTheme.typography.bodySmall)
                     }
-                    Button(onClick = onWatchRewarded) {
-                        Text(if (rewardedReady) "Watch Ad" else "Load Ad")
-                    }
+                    Button(onClick = onWatchRewarded) { Text(if (rewardedReady) "Watch Ad" else "Load Ad") }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ExpressivePreviewStrip(batteryPercent: Int, isCharging: Boolean) {
+    val primary = MaterialTheme.colorScheme.primary.toArgb()
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer.toArgb()
+    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer.toArgb()
+    val surface = MaterialTheme.colorScheme.surfaceContainerHigh.toArgb()
+    val onSurface = MaterialTheme.colorScheme.onSurface.toArgb()
+    val secondary = MaterialTheme.colorScheme.secondary.toArgb()
+
+    val scallopBmp = remember(primary, primaryContainer, onPrimaryContainer, secondary) {
+        ExpressiveCanvas.drawScallopClock(primaryContainer, primary, onPrimaryContainer, secondary, onPrimaryContainer, 300)
+    }
+    val ringBmp = remember(batteryPercent, isCharging, primary, primaryContainer, surface, onSurface) {
+        ExpressiveCanvas.drawBatteryRing(batteryPercent, isCharging, primary, primaryContainer, surface, onSurface, 300)
+    }
+    val dateBmp = remember(surface, onSurface, primary) {
+        ExpressiveCanvas.drawDotMatrixDate(surface, onSurface, primary, 300)
+    }
+
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        PreviewSquareTile(scallopBmp, "Scallop Clock", Modifier.weight(1f))
+        PreviewSquareTile(ringBmp, "Battery Ring", Modifier.weight(1f))
+        PreviewSquareTile(dateBmp, "Dot Date", Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun PreviewSquareTile(bmp: Bitmap, label: String, modifier: Modifier = Modifier) {
+    Card(modifier = modifier, shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f))) {
+        Column(modifier = Modifier.fillMaxWidth().padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Image(bitmap = bmp.asImageBitmap(), contentDescription = label, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(1f))
+            Spacer(Modifier.height(6.dp))
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
     }
 }
@@ -915,78 +979,4 @@ private fun BannerAdBar() {
             }
         }
     )
-}
-
-@Composable
-private fun ExpressivePreviewStrip(batteryPercent: Int, isCharging: Boolean) {
-    val primary = MaterialTheme.colorScheme.primary.toArgb()
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer.toArgb()
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer.toArgb()
-    val surface = MaterialTheme.colorScheme.surfaceContainerHigh.toArgb()
-    val onSurface = MaterialTheme.colorScheme.onSurface.toArgb()
-    val secondary = MaterialTheme.colorScheme.secondary.toArgb()
-
-    val scallopBmp = remember(primary, primaryContainer, onPrimaryContainer, secondary) {
-        ExpressiveCanvas.drawScallopClock(
-            bgColor = primaryContainer,
-            hourHandColor = primary,
-            minuteHandColor = onPrimaryContainer,
-            accentDotColor = secondary,
-            textColor = onPrimaryContainer,
-            sizePx = 320
-        )
-    }
-    val ringBmp = remember(batteryPercent, isCharging, primary, primaryContainer, surface, onSurface) {
-        ExpressiveCanvas.drawBatteryRing(
-            percent = batteryPercent,
-            isCharging = isCharging,
-            ringColor = primary,
-            trackColor = primaryContainer,
-            coreColor = surface,
-            textColor = onSurface,
-            sizePx = 320
-        )
-    }
-    val dateBmp = remember(surface, onSurface, primary) {
-        ExpressiveCanvas.drawDotMatrixDate(
-            bgColor = surface,
-            dotColor = onSurface,
-            labelColor = primary,
-            sizePx = 320
-        )
-    }
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        PreviewSquareTile(bmp = scallopBmp, label = "Scallop Clock", modifier = Modifier.weight(1f))
-        PreviewSquareTile(bmp = ringBmp, label = "Battery Ring", modifier = Modifier.weight(1f))
-        PreviewSquareTile(bmp = dateBmp, label = "Dot Date", modifier = Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun PreviewSquareTile(bmp: Bitmap, label: String, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)
-        )
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Image(
-                bitmap = bmp.asImageBitmap(),
-                contentDescription = label,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f)
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-        }
-    }
 }

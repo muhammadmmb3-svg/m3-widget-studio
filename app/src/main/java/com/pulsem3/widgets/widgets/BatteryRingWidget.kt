@@ -87,7 +87,7 @@ class BatteryRingWidget : GlanceAppWidget() {
                         Image(
                             provider = ImageProvider(bmp),
                             contentDescription = "Battery Ring",
-                            contentScale = ContentScale.Fit,
+                            contentScale = ContentScale.FillBounds,
                             modifier = GlanceModifier.size((sideDp * 0.82f).dp)
                         )
                         Spacer(GlanceModifier.width(14.dp))
@@ -128,8 +128,8 @@ class BatteryRingWidget : GlanceAppWidget() {
                         Image(
                             provider = ImageProvider(bmp),
                             contentDescription = "Battery Ring",
-                            contentScale = ContentScale.Fit,
-                            modifier = GlanceModifier.size((sideDp * 0.96f).dp)
+                            contentScale = ContentScale.FillBounds,
+                            modifier = GlanceModifier.fillMaxSize()
                         )
                     }
                 }

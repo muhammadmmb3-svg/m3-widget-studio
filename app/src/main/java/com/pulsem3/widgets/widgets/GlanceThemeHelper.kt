@@ -112,5 +112,6 @@ object PulseGlanceTheme {
         TallClockWidget().updateAll(context)
         BatteryRingWidget().updateAll(context)
         DotDateWidget().updateAll(context)
+        GallerySkinWidget().updateAll(context)
     }
 }

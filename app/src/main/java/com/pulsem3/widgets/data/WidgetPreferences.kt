@@ -48,6 +48,7 @@ data class WidgetSettings(
     val appBgMode: AppBgMode = AppBgMode.AMOLED,
     val appBgDimPercent: Int = 55,
     val selectedWallpaper: String = "01-pixel-blue-oval.png",
+    val selectedWidgetSkin: String = "001-analog-clock.png",
     val cornerRadiusDp: Int = 28,
     val opacityPercent: Int = 100,
     val use24HourClock: Boolean = false,
@@ -82,6 +83,7 @@ object WidgetPrefsKeys {
     val APP_BG_MODE = stringPreferencesKey("app_bg_mode")
     val APP_BG_DIM = intPreferencesKey("app_bg_dim_percent")
     val SELECTED_WALLPAPER = stringPreferencesKey("selected_wallpaper")
+    val SELECTED_WIDGET_SKIN = stringPreferencesKey("selected_widget_skin")
     val CORNER_RADIUS = intPreferencesKey("corner_radius_dp")
     val OPACITY = intPreferencesKey("opacity_percent")
     val USE_24H = booleanPreferencesKey("use_24h_clock")
@@ -131,6 +133,7 @@ class WidgetRepository(private val context: Context) {
             appBgMode = AppBgMode.fromId(prefs[WidgetPrefsKeys.APP_BG_MODE]),
             appBgDimPercent = (prefs[WidgetPrefsKeys.APP_BG_DIM] ?: 55).coerceIn(15, 90),
             selectedWallpaper = prefs[WidgetPrefsKeys.SELECTED_WALLPAPER] ?: "01-pixel-blue-oval.png",
+            selectedWidgetSkin = prefs[WidgetPrefsKeys.SELECTED_WIDGET_SKIN] ?: "001-analog-clock.png",
             cornerRadiusDp = (prefs[WidgetPrefsKeys.CORNER_RADIUS] ?: 28).coerceIn(12, 36),
             opacityPercent = (prefs[WidgetPrefsKeys.OPACITY] ?: 100).coerceIn(45, 100),
             use24HourClock = prefs[WidgetPrefsKeys.USE_24H] ?: false,
@@ -169,6 +172,10 @@ class WidgetRepository(private val context: Context) {
 
     suspend fun setSelectedWallpaper(fileName: String) {
         context.widgetDataStore.edit { it[WidgetPrefsKeys.SELECTED_WALLPAPER] = fileName }
+    }
+
+    suspend fun setSelectedWidgetSkin(fileName: String) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.SELECTED_WIDGET_SKIN] = fileName }
     }
 
     suspend fun setCornerRadius(dp: Int) {

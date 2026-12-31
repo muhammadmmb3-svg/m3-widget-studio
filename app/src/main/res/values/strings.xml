@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Pulse M3 Widgets</string>
+    <string name="app_name">M3 FOR GALAXY</string>
+    <string name="widget_gallery_label">M3 Gallery Skin (2x2)</string>
     <string name="widget_clock_label">Clock &amp; Date (4x2)</string>
     <string name="widget_battery_label">Battery &amp; System (4x2)</string>
     <string name="widget_hydration_label">Hydration Tracker (2x2)</string>

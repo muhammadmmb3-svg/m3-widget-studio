@@ -60,8 +60,8 @@ class DotDateWidget : GlanceAppWidget() {
                     Image(
                         provider = ImageProvider(bmp),
                         contentDescription = "Dot-Matrix Date Card",
-                        contentScale = ContentScale.Fit,
-                        modifier = GlanceModifier.size((sideDp * 0.96f).dp)
+                        contentScale = ContentScale.FillBounds,
+                        modifier = GlanceModifier.fillMaxSize()
                     )
                 }
             }

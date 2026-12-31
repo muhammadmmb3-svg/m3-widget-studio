@@ -62,8 +62,8 @@ class ScallopClockWidget : GlanceAppWidget() {
                     Image(
                         provider = ImageProvider(bmp),
                         contentDescription = "Scallop Analog Clock",
-                        contentScale = ContentScale.Fit,
-                        modifier = GlanceModifier.size((sideDp * 0.96f).dp)
+                        contentScale = ContentScale.FillBounds,
+                        modifier = GlanceModifier.fillMaxSize()
                     )
                 }
             }
