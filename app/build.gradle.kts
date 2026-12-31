@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.pulsem3.widgets"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.pulsem3.widgets"
