@@ -11,8 +11,8 @@ android {
         applicationId = "com.pulsem3.widgets"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "6.0.0"
+        versionCode = 11
+        versionName = "7.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -124,5 +124,28 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/world_clock_widget_info" />
         </receiver>
 
+
+        <!-- Zero-latency native Android TextClock / AnalogClock widgets (Material You v31) -->
+        <receiver android:name="widgets.clocks.StackedClock" android:exported="true" android:label="@string/cw_stacked">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_stacked_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.DigitalClock" android:exported="true" android:label="@string/cw_digital">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_digital_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.DateClock" android:exported="true" android:label="@string/cw_date">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_date_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.WorldClock" android:exported="true" android:label="@string/cw_world">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_world_info" />
+        </receiver>
+        <receiver android:name="widgets.clocks.AnalogClock" android:exported="true" android:label="@string/cw_analog">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cw_analog_info" />
+        </receiver>
+
     </application>
 </manifest>

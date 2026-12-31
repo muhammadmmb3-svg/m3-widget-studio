@@ -10,6 +10,16 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -124,32 +134,26 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class WidgetCategory(val label: String) {
-    ALL("All"),
-    LIVE("Live"),
-    CLOCKS("Clocks"),
-    WEATHER("Weather"),
-    BATTERY("Battery"),
-    CALENDAR("Calendar"),
-    WELLNESS("Wellness"),
-    NOTES("Notes"),
-    CONTROLS("Controls"),
-    LIFESTYLE("Lifestyle")
+private enum class WidgetCategory(val label: String, val accent: Color) {
+    ALL("All", Color(0xFF7C4DFF)),
+    CLOCKS("Clocks", Color(0xFF4F8CFF)),
+    SYSTEM("System", Color(0xFF00C9A7)),
+    CONTROLS("Controls", Color(0xFFFF6B4A)),
+    PLANNING("Planning", Color(0xFFFFB703)),
+    WELLNESS("Wellness", Color(0xFF34D399)),
+    NOTES("Notes", Color(0xFFFF4D8D))
 }
 
-private fun categoryForFile(fileName: String): WidgetCategory {
-    val slug = fileName.removeSuffix(".png").substringAfter("-")
-    return when {
-        slug.contains("analog") || slug.contains("digital") || slug.startsWith("date") -> WidgetCategory.CLOCKS
-        slug.contains("weather") -> WidgetCategory.WEATHER
-        slug.contains("battery") || slug.contains("storage") -> WidgetCategory.BATTERY
-        slug.contains("calendar") || slug.contains("agenda") || slug.contains("countdown") || slug.contains("focus") -> WidgetCategory.CALENDAR
-        slug.contains("steps") || slug.contains("water") || slug.contains("sleep") || slug.contains("heart") -> WidgetCategory.WELLNESS
-        slug.contains("notes") || slug.contains("reminder") || slug.contains("quote") -> WidgetCategory.NOTES
-        slug.contains("music") || slug.contains("search") || slug.contains("toggle") || slug.contains("quick") || slug.contains("app-shortcut") -> WidgetCategory.CONTROLS
-        else -> WidgetCategory.LIFESTYLE
-    }
-}
+private data class LiveWidgetInfo(
+    val title: String,
+    val grid: String,
+    val subtitle: String,
+    val category: WidgetCategory,
+    val emoji: String
+)
+
+
+private fun categoryForFile(fileName: String): WidgetCategory = WidgetCategory.ALL
 
 private fun prettyName(fileName: String): String =
     fileName.removeSuffix(".png")
@@ -158,28 +162,31 @@ private fun prettyName(fileName: String): String =
         .split(" ")
         .joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
 
-private data class LiveWidgetInfo(val title: String, val grid: String, val subtitle: String)
-
 private val liveWidgets = listOf(
-    LiveWidgetInfo("Search Pill", "4×1+", "Native M3 web search pill • Reflows cleanly"),
-    LiveWidgetInfo("Quick Settings Tiles", "4×1+", "Wi-Fi, Bluetooth, Sound & Display shortcuts"),
-    LiveWidgetInfo("Calendar & Progress", "2×2+", "Live day card + month & year progress"),
-    LiveWidgetInfo("Live Storage & RAM", "4×2+", "Real StatFs storage & free RAM bars"),
-    LiveWidgetInfo("Daily Quote", "4×2+", "Clean daily quote card • Rotating copy"),
-    LiveWidgetInfo("World Clock", "4×2+", "Live local time + UTC dual-zone reflow"),
-    LiveWidgetInfo("M3 Smart Live Card", "2×2+", "Adaptive live card • Material You colors"),
-    LiveWidgetInfo("Scallop Analog Clock", "2×2+", "12-lobe dial • Live hands • Strict FillBounds"),
-    LiveWidgetInfo("Tall Expressive Clock", "2×2+", "Bold stacked time • Tap for 12/24h"),
-    LiveWidgetInfo("Battery Ring", "2×2+", "Live charge arc • Wide pill or square stretch"),
-    LiveWidgetInfo("Dot-Matrix Date", "2×2+", "Crisp dot-matrix day card • Strict FillBounds"),
-    LiveWidgetInfo("Live Weather", "4×2+", "Open-Meteo live temp & condition"),
-    LiveWidgetInfo("Clock & Date", "4×2+", "Wide digital clock • Tap for 12/24h"),
-    LiveWidgetInfo("Battery & System", "4×2+", "Battery, RAM & storage bars"),
-    LiveWidgetInfo("Hydration Tracker", "2×2+", "1-tap -1 / +1 water cups counter"),
-    LiveWidgetInfo("7-Day Habit Streak", "4×2+", "Interactive dot streak tracker"),
-    LiveWidgetInfo("Quick To-Do", "4×2+", "Tap tasks to check off on home screen"),
-    LiveWidgetInfo("Sticky Note", "2×2+", "Custom pinned reminder note"),
-    LiveWidgetInfo("Focus Timer", "2×2+", "Start/pause Pomodoro focus block")
+    LiveWidgetInfo("Search Pill", "4×1+", "Native M3 web search pill • Reflows cleanly", WidgetCategory.CONTROLS, "🔍"),
+    LiveWidgetInfo("Quick Settings Tiles", "4×1+", "Wi-Fi, Bluetooth, Sound & Display shortcuts", WidgetCategory.CONTROLS, "⚡"),
+    LiveWidgetInfo("M3 Smart Live Card", "2×2+", "Adaptive live card • Material You colors", WidgetCategory.CONTROLS, "✨"),
+    LiveWidgetInfo("Native Stacked Clock", "2×2+", "Zero-lag TextClock • Instant Material You", WidgetCategory.CLOCKS, "🕑"),
+    LiveWidgetInfo("Native Digital Clock", "4×2+", "Zero-lag TextClock • Live date subtitle", WidgetCategory.CLOCKS, "🕓"),
+    LiveWidgetInfo("Native Date Clock", "2×2+", "Zero-lag live day & date • Material You", WidgetCategory.CLOCKS, "📆"),
+    LiveWidgetInfo("Native World Clock", "4×2+", "Zero-lag dual timezone TextClock", WidgetCategory.CLOCKS, "🌐"),
+    LiveWidgetInfo("Native Analog Clock", "2×2+", "Real AnalogClock hands • Smooth live tick", WidgetCategory.CLOCKS, "⌚"),
+    LiveWidgetInfo("World Clock", "4×2+", "Live local time + UTC dual-zone reflow", WidgetCategory.CLOCKS, "🌍"),
+    LiveWidgetInfo("Scallop Analog Clock", "2×2+", "12-lobe dial • Live hands • Material You", WidgetCategory.CLOCKS, "🕰️"),
+    LiveWidgetInfo("Tall Expressive Clock", "2×2+", "Bold stacked time • Tap for 12/24h", WidgetCategory.CLOCKS, "⏰"),
+    LiveWidgetInfo("Clock & Date", "4×2+", "Wide digital clock • Tap for 12/24h", WidgetCategory.CLOCKS, "🕒"),
+    LiveWidgetInfo("Live Storage & RAM", "4×2+", "Real StatFs storage & free RAM bars", WidgetCategory.SYSTEM, "💾"),
+    LiveWidgetInfo("Battery Ring", "2×2+", "Live charge arc • Adaptive colors", WidgetCategory.SYSTEM, "🔋"),
+    LiveWidgetInfo("Battery & System", "4×2+", "Battery, RAM & storage bars", WidgetCategory.SYSTEM, "📊"),
+    LiveWidgetInfo("Live Weather", "4×2+", "Open-Meteo live temp & condition", WidgetCategory.SYSTEM, "🌤️"),
+    LiveWidgetInfo("Calendar & Progress", "2×2+", "Live day card + month & year progress", WidgetCategory.PLANNING, "📅"),
+    LiveWidgetInfo("Dot-Matrix Date", "2×2+", "Crisp dot-matrix day card • Live date", WidgetCategory.PLANNING, "🗓️"),
+    LiveWidgetInfo("Quick To-Do", "4×2+", "Tap tasks to check off on home screen", WidgetCategory.PLANNING, "✅"),
+    LiveWidgetInfo("Focus Timer", "2×2+", "Start/pause Pomodoro focus block", WidgetCategory.PLANNING, "⏱️"),
+    LiveWidgetInfo("Hydration Tracker", "2×2+", "1-tap -1 / +1 water cups counter", WidgetCategory.WELLNESS, "💧"),
+    LiveWidgetInfo("7-Day Habit Streak", "4×2+", "Interactive dot streak tracker", WidgetCategory.WELLNESS, "🔥"),
+    LiveWidgetInfo("Daily Quote", "4×2+", "Clean daily quote card • Rotating copy", WidgetCategory.NOTES, "💬"),
+    LiveWidgetInfo("Sticky Note", "2×2+", "Custom pinned reminder note", WidgetCategory.NOTES, "📝")
 )
 
 @Composable
@@ -415,12 +422,9 @@ private fun CategorizedWidgetsTab(
     var selectedCat by remember { mutableStateOf(WidgetCategory.ALL) }
     val snap = SystemMetrics.readSnapshot(context)
 
-    val filteredSkins = remember(skinFiles, selectedCat) {
-        when (selectedCat) {
-            WidgetCategory.ALL -> skinFiles
-            WidgetCategory.LIVE -> emptyList()
-            else -> skinFiles.filter { categoryForFile(it) == selectedCat }
-        }
+    val filteredWidgets = remember(selectedCat) {
+        if (selectedCat == WidgetCategory.ALL) liveWidgets
+        else liveWidgets.filter { it.category == selectedCat }
     }
 
     Column(
@@ -431,7 +435,7 @@ private fun CategorizedWidgetsTab(
                 bottom = padding.calculateBottomPadding()
             )
     ) {
-        // Brand Header
+        // Vibrant Hero Header
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -442,22 +446,54 @@ private fun CategorizedWidgetsTab(
                     "M3 FOR GALAXY",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = 0.6.sp,
+                    color = selectedCat.accent
                 )
                 Text(
-                    "${skinFiles.size} Expressive skins • 13 live resizable widgets",
+                    "${liveWidgets.size} live native widgets • Zero PNGs • Material You",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             IconButton(onClick = onRefreshAll) {
-                Icon(Icons.Filled.Refresh, contentDescription = "Refresh all")
+                Icon(Icons.Filled.Refresh, contentDescription = "Refresh all", tint = selectedCat.accent)
             }
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
 
-        // Horizontal Category Chips
+        // Live Device Stats Hero Card
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(
+                                selectedCat.accent.copy(alpha = 0.85f),
+                                Color(0xFF1A73E8).copy(alpha = 0.78f)
+                            )
+                        )
+                    )
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("LIVE DEVICE PULSE", color = Color.White.copy(alpha = 0.85f), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("Battery ${snap.batteryPercent}% • ${snap.storageFreeGb} GB free", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                    Text("Long-press home screen → Widgets → M3 FOR GALAXY", color = Color.White.copy(alpha = 0.88f), fontSize = 11.sp)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Bright Animated Category Chips (real counts!)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -466,126 +502,103 @@ private fun CategorizedWidgetsTab(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             WidgetCategory.entries.forEach { cat ->
-                val count = when (cat) {
-                    WidgetCategory.ALL -> skinFiles.size
-                    WidgetCategory.LIVE -> liveWidgets.size
-                    else -> skinFiles.count { categoryForFile(it) == cat }
-                }
+                val count = if (cat == WidgetCategory.ALL) liveWidgets.size else liveWidgets.count { it.category == cat }
+                val isSel = selectedCat == cat
+                val chipScale by animateFloatAsState(
+                    targetValue = if (isSel) 1.05f else 1f,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                    label = "chipScale"
+                )
                 FilterChip(
-                    selected = selectedCat == cat,
+                    modifier = Modifier.scale(chipScale),
+                    selected = isSel,
                     onClick = { selectedCat = cat },
-                    label = { Text("${cat.label} ($count)") }
+                    label = {
+                        Text(
+                            "${cat.label} ($count)",
+                            fontWeight = if (isSel) FontWeight.ExtraBold else FontWeight.Medium
+                        )
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = cat.accent.copy(alpha = 0.28f),
+                        selectedLabelColor = MaterialTheme.colorScheme.onSurface
+                    )
                 )
             }
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
 
-        if (selectedCat == WidgetCategory.LIVE) {
+        // Animated Live Widgets List
+        AnimatedContent(
+            targetState = selectedCat,
+            transitionSpec = {
+                (fadeIn() + slideInHorizontally { it / 12 }).togetherWith(fadeOut())
+            },
+            label = "catSwitch",
+            modifier = Modifier.weight(1f)
+        ) { activeCat ->
+            val itemsToShow = if (activeCat == WidgetCategory.ALL) liveWidgets else liveWidgets.filter { it.category == activeCat }
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxSize()
             ) {
-                item {
-                    ExpressivePreviewStrip(batteryPercent = snap.batteryPercent, isCharging = snap.isCharging)
-                }
-                items(liveWidgets.size) { i ->
-                    val w = liveWidgets[i]
-                    Card(
-                        shape = RoundedCornerShape(22.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f)
-                        )
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                itemsToShow.forEach { w ->
+                    item(key = w.title) {
+                        Card(
+                            shape = RoundedCornerShape(24.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                            ),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(w.title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                Text(w.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(99.dp))
-                                    .background(MaterialTheme.colorScheme.primaryContainer)
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
-                            ) {
-                                Text(w.grid, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(filteredSkins, key = { it }) { fileName ->
-                    val thumb by produceState<Bitmap?>(initialValue = null, fileName) {
-                        value = withContext(Dispatchers.IO) {
-                            try {
-                                context.assets.open("widget_catalog/$fileName").use { stream ->
-                                    BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 2 })
-                                }
-                            } catch (_: Exception) {
-                                null
-                            }
-                        }
-                    }
-                    val isActive = fileName == settings.selectedWidgetSkin
-                    Card(
-                        shape = RoundedCornerShape(22.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f)
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .border(
-                                width = if (isActive) 2.5.dp else 0.dp,
-                                color = if (isActive) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                shape = RoundedCornerShape(22.dp)
-                            )
-                            .clickable { onSelectSkinPreview(fileName) }
-                    ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
-                            Box(
+                            Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .aspectRatio(1f)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceContainerLowest),
-                                contentAlignment = Alignment.Center
+                                    .padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (thumb != null) {
-                                    Image(
-                                        bitmap = thumb!!.asImageBitmap(),
-                                        contentDescription = prettyName(fileName),
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier.fillMaxSize().padding(4.dp)
+                                Box(
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(
+                                            Brush.linearGradient(
+                                                listOf(
+                                                    w.category.accent,
+                                                    w.category.accent.copy(alpha = 0.55f)
+                                                )
+                                            )
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(w.emoji, fontSize = 22.sp)
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(w.title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        w.subtitle,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                                if (isActive) {
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(6.dp)
-                                            .size(22.dp)
-                                            .clip(RoundedCornerShape(99.dp))
-                                            .background(MaterialTheme.colorScheme.primary),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
-                                    }
+                                Spacer(Modifier.width(8.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(w.category.accent.copy(alpha = 0.22f))
+                                        .padding(horizontal = 9.dp, vertical = 5.dp)
+                                ) {
+                                    Text(
+                                        w.grid,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = w.category.accent
+                                    )
                                 }
                             }
-                            Spacer(Modifier.height(6.dp))
-                            Text(prettyName(fileName), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                            Text(categoryForFile(fileName).label, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

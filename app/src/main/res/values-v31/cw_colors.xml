@@ -1,0 +1,1 @@
+<resources><color name="cw_bg">@android:color/system_accent1_100</color><color name="cw_fg">@android:color/system_accent1_900</color><color name="cw_accent">@android:color/system_accent1_600</color></resources>
