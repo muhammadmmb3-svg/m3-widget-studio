@@ -26,6 +26,17 @@ enum class PalettePreset(val id: String, val label: String) {
     }
 }
 
+enum class AppBgMode(val id: String, val label: String) {
+    AMOLED("amoled", "AMOLED"),
+    SOLID("solid", "Solid"),
+    GRADIENT("gradient", "Gradient"),
+    WALLPAPER("wallpaper", "Wallpaper");
+
+    companion object {
+        fun fromId(id: String?): AppBgMode = entries.firstOrNull { it.id == id } ?: SOLID
+    }
+}
+
 data class TodoItem(
     val id: String,
     val title: String,
@@ -34,12 +45,15 @@ data class TodoItem(
 
 data class WidgetSettings(
     val palette: PalettePreset = PalettePreset.DYNAMIC,
+    val appBgMode: AppBgMode = AppBgMode.AMOLED,
+    val appBgDimPercent: Int = 55,
+    val selectedWallpaper: String = "01-pixel-blue-oval.png",
     val cornerRadiusDp: Int = 28,
     val opacityPercent: Int = 100,
     val use24HourClock: Boolean = false,
     val waterCount: Int = 3,
     val waterGoal: Int = 8,
-    val stickyNote: String = "Ship Pulse M3 Widgets v2!",
+    val stickyNote: String = "Ship Pulse M3 Widgets v3!",
     val focusMinutes: Int = 25,
     val focusRunning: Boolean = false,
     val weatherCity: String = "Lahore",
@@ -52,19 +66,22 @@ data class WidgetSettings(
     val weatherCondition: String = "Tap to refresh",
     val weatherIcon: String = "🌤️",
     val habitName: String = "Daily Focus",
-    val habitDaysMask: Int = 0b0111011, // 7-day sample mask (bit 6 = today)
+    val habitDaysMask: Int = 0b0111011,
     val rewardUnlocks: Int = 0,
     val todos: List<TodoItem> = defaultTodos
 )
 
 val defaultTodos = listOf(
-    TodoItem("1", "Test v2 widgets on home screen", false),
-    TodoItem("2", "Take Play Store screenshots", false),
-    TodoItem("3", "Set real AdMob unit IDs", true)
+    TodoItem("1", "Try the 4 new M3 Expressive widgets", false),
+    TodoItem("2", "Pick a wallpaper from the 20-pack", false),
+    TodoItem("3", "Set real AdMob IDs before upload", false)
 )
 
 object WidgetPrefsKeys {
     val PALETTE = stringPreferencesKey("palette_preset")
+    val APP_BG_MODE = stringPreferencesKey("app_bg_mode")
+    val APP_BG_DIM = intPreferencesKey("app_bg_dim_percent")
+    val SELECTED_WALLPAPER = stringPreferencesKey("selected_wallpaper")
     val CORNER_RADIUS = intPreferencesKey("corner_radius_dp")
     val OPACITY = intPreferencesKey("opacity_percent")
     val USE_24H = booleanPreferencesKey("use_24h_clock")
@@ -111,12 +128,15 @@ class WidgetRepository(private val context: Context) {
     val settingsFlow: Flow<WidgetSettings> = context.widgetDataStore.data.map { prefs ->
         WidgetSettings(
             palette = PalettePreset.fromId(prefs[WidgetPrefsKeys.PALETTE]),
+            appBgMode = AppBgMode.fromId(prefs[WidgetPrefsKeys.APP_BG_MODE]),
+            appBgDimPercent = (prefs[WidgetPrefsKeys.APP_BG_DIM] ?: 55).coerceIn(15, 90),
+            selectedWallpaper = prefs[WidgetPrefsKeys.SELECTED_WALLPAPER] ?: "01-pixel-blue-oval.png",
             cornerRadiusDp = (prefs[WidgetPrefsKeys.CORNER_RADIUS] ?: 28).coerceIn(12, 36),
             opacityPercent = (prefs[WidgetPrefsKeys.OPACITY] ?: 100).coerceIn(45, 100),
             use24HourClock = prefs[WidgetPrefsKeys.USE_24H] ?: false,
             waterCount = prefs[WidgetPrefsKeys.WATER_COUNT] ?: 3,
             waterGoal = (prefs[WidgetPrefsKeys.WATER_GOAL] ?: 8).coerceIn(1, 20),
-            stickyNote = prefs[WidgetPrefsKeys.STICKY_NOTE] ?: "Ship Pulse M3 Widgets v2!",
+            stickyNote = prefs[WidgetPrefsKeys.STICKY_NOTE] ?: "Ship Pulse M3 Widgets v3!",
             focusMinutes = prefs[WidgetPrefsKeys.FOCUS_MINUTES] ?: 25,
             focusRunning = prefs[WidgetPrefsKeys.FOCUS_RUNNING] ?: false,
             weatherCity = prefs[WidgetPrefsKeys.WEATHER_CITY] ?: "Lahore",
@@ -137,6 +157,18 @@ class WidgetRepository(private val context: Context) {
 
     suspend fun setPalette(preset: PalettePreset) {
         context.widgetDataStore.edit { it[WidgetPrefsKeys.PALETTE] = preset.id }
+    }
+
+    suspend fun setAppBgMode(mode: AppBgMode) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.APP_BG_MODE] = mode.id }
+    }
+
+    suspend fun setAppBgDim(percent: Int) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.APP_BG_DIM] = percent.coerceIn(15, 90) }
+    }
+
+    suspend fun setSelectedWallpaper(fileName: String) {
+        context.widgetDataStore.edit { it[WidgetPrefsKeys.SELECTED_WALLPAPER] = fileName }
     }
 
     suspend fun setCornerRadius(dp: Int) {

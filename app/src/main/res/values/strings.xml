@@ -1,27 +1,15 @@
 <resources>
     <string name="app_name">Pulse M3 Widgets</string>
-
-    <string name="widget_clock_label">M3 Clock &amp; Date</string>
-    <string name="widget_clock_desc">Expressive responsive Material You clock and date</string>
-
-    <string name="widget_battery_label">M3 System &amp; Battery</string>
-    <string name="widget_battery_desc">Live battery level, RAM, and storage bars</string>
-
-    <string name="widget_hydration_label">M3 Water Tracker</string>
-    <string name="widget_hydration_desc">Clean one-tap daily hydration goal tracker</string>
-
-    <string name="widget_todo_label">M3 Quick To-Do</string>
-    <string name="widget_todo_desc">Interactive checklist right on your home screen</string>
-
-    <string name="widget_note_label">M3 Sticky Note</string>
-    <string name="widget_note_desc">Clean Material 3 note card synced with the app</string>
-
-    <string name="widget_focus_label">M3 Focus Timer</string>
-    <string name="widget_focus_desc">Quick Pomodoro preset card with 15, 25, or 50 min sessions</string>
-
-    <string name="widget_weather_label">M3 Live Weather</string>
-    <string name="widget_weather_desc">Real-time temperature, highs/lows, and humidity via Open-Meteo</string>
-
-    <string name="widget_streak_label">M3 Habit Streak</string>
-    <string name="widget_streak_desc">7-day streak dot tracker with one-tap check-in</string>
+    <string name="widget_clock_label">Clock &amp; Date (4x2)</string>
+    <string name="widget_battery_label">Battery &amp; System (4x2)</string>
+    <string name="widget_hydration_label">Hydration Tracker (2x2)</string>
+    <string name="widget_todo_label">Quick To-Do (4x2)</string>
+    <string name="widget_note_label">Sticky Note (2x2)</string>
+    <string name="widget_focus_label">Focus Timer (2x2)</string>
+    <string name="widget_weather_label">Live Weather (4x2)</string>
+    <string name="widget_streak_label">7-Day Habit Streak (4x2)</string>
+    <string name="widget_scallop_label">Scallop Analog Clock (2x2)</string>
+    <string name="widget_tall_clock_label">Tall Expressive Clock (2x2)</string>
+    <string name="widget_battery_ring_label">Battery Ring (2x2)</string>
+    <string name="widget_dot_date_label">Dot-Matrix Date (2x2)</string>
 </resources>

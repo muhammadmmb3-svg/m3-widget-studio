@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <application
         android:name=".PulseApplication"
@@ -27,108 +28,64 @@
             </intent-filter>
         </activity>
 
-        <!-- 1. Clock & Date Widget -->
-        <receiver
-            android:name=".widgets.ClockDateWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_clock_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/clock_date_widget_info" />
+        <receiver android:name=".widgets.ClockDateWidgetReceiver" android:exported="true" android:label="@string/widget_clock_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock_date_widget_info" />
         </receiver>
 
-        <!-- 2. Battery & System Stats Widget -->
-        <receiver
-            android:name=".widgets.BatterySystemWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_battery_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/battery_system_widget_info" />
+        <receiver android:name=".widgets.BatterySystemWidgetReceiver" android:exported="true" android:label="@string/widget_battery_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/battery_system_widget_info" />
         </receiver>
 
-        <!-- 3. Hydration Tracker Widget -->
-        <receiver
-            android:name=".widgets.HydrationHabitWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_hydration_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/hydration_habit_widget_info" />
+        <receiver android:name=".widgets.HydrationHabitWidgetReceiver" android:exported="true" android:label="@string/widget_hydration_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/hydration_habit_widget_info" />
         </receiver>
 
-        <!-- 4. Quick To-Do Checklist Widget -->
-        <receiver
-            android:name=".widgets.QuickTodoWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_todo_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/quick_todo_widget_info" />
+        <receiver android:name=".widgets.QuickTodoWidgetReceiver" android:exported="true" android:label="@string/widget_todo_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_todo_widget_info" />
         </receiver>
 
-        <!-- 5. Sticky Note Widget -->
-        <receiver
-            android:name=".widgets.StickyNoteWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_note_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/sticky_note_widget_info" />
+        <receiver android:name=".widgets.StickyNoteWidgetReceiver" android:exported="true" android:label="@string/widget_note_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/sticky_note_widget_info" />
         </receiver>
 
-        <!-- 6. Focus Pomodoro Timer Widget -->
-        <receiver
-            android:name=".widgets.FocusTimerWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_focus_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/focus_timer_widget_info" />
+        <receiver android:name=".widgets.FocusTimerWidgetReceiver" android:exported="true" android:label="@string/widget_focus_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/focus_timer_widget_info" />
         </receiver>
 
-        <!-- 7. Live Weather Widget (NEW in v2) -->
-        <receiver
-            android:name=".widgets.WeatherWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_weather_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/weather_widget_info" />
+        <receiver android:name=".widgets.WeatherWidgetReceiver" android:exported="true" android:label="@string/widget_weather_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/weather_widget_info" />
         </receiver>
 
-        <!-- 8. 7-Day Habit Streak Widget (NEW in v2) -->
-        <receiver
-            android:name=".widgets.HabitStreakWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_streak_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/habit_streak_widget_info" />
+        <receiver android:name=".widgets.HabitStreakWidgetReceiver" android:exported="true" android:label="@string/widget_streak_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_streak_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.ScallopClockWidgetReceiver" android:exported="true" android:label="@string/widget_scallop_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/scallop_clock_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.TallClockWidgetReceiver" android:exported="true" android:label="@string/widget_tall_clock_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tall_clock_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.BatteryRingWidgetReceiver" android:exported="true" android:label="@string/widget_battery_ring_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/battery_ring_widget_info" />
+        </receiver>
+
+        <receiver android:name=".widgets.DotDateWidgetReceiver" android:exported="true" android:label="@string/widget_dot_date_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dot_date_widget_info" />
         </receiver>
 
     </application>

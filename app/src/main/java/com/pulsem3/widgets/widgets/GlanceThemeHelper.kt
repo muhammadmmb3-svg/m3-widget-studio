@@ -108,5 +108,9 @@ object PulseGlanceTheme {
         FocusTimerWidget().updateAll(context)
         WeatherWidget().updateAll(context)
         HabitStreakWidget().updateAll(context)
+        ScallopClockWidget().updateAll(context)
+        TallClockWidget().updateAll(context)
+        BatteryRingWidget().updateAll(context)
+        DotDateWidget().updateAll(context)
     }
 }
