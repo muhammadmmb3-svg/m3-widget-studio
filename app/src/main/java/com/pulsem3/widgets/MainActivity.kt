@@ -363,7 +363,7 @@ private fun PulseGalaxyShell(repo: WidgetRepository, settings: WidgetSettings) {
                 scope.launch {
                     repo.setSelectedWidgetSkin(chosen)
                     GallerySkinWidget().updateAll(context)
-                    Toast.makeText(context, "Applied to M3 Gallery Skin widget!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Applied! Live widget updated in your palette!", Toast.LENGTH_SHORT).show()
                 }
                 previewSkin = null
             }
@@ -635,11 +635,11 @@ private fun SkinPreviewDialog(fileName: String, onDismiss: () -> Unit, onApply: 
                 }
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = onApply, modifier = Modifier.fillMaxWidth()) {
-                    Text("Apply to M3 Gallery Skin Widget")
+                    Text("Apply Live to Home Screen Widget")
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Add M3 Gallery Skin on your home screen & stretch to any shape!",
+                    "Add M3 Live Smart Widget on your home screen & stretch to any shape!",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

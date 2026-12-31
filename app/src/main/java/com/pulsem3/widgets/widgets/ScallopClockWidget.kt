@@ -2,7 +2,6 @@ package com.pulsem3.widgets.widgets
 
 import android.content.Context
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -22,7 +21,6 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.size
 import com.pulsem3.widgets.data.WidgetRepository
 import kotlinx.coroutines.flow.first
 
@@ -35,22 +33,27 @@ class ScallopClockWidget : GlanceAppWidget() {
         provideContent {
             val size = LocalSize.current
             PulseGlanceTheme.Apply(settings.palette) {
-                val bg = GlanceTheme.colors.primaryContainer.getColor(context)
-                val hr = GlanceTheme.colors.primary.getColor(context)
-                val mn = GlanceTheme.colors.onPrimaryContainer.getColor(context)
+                val cardBg = GlanceTheme.colors.surface.getColor(context)
+                    .copy(alpha = settings.opacityPercent.coerceIn(45, 100) / 100f)
+                val dialBg = GlanceTheme.colors.primaryContainer.getColor(context).copy(alpha = 0.65f)
+                val hr = GlanceTheme.colors.onSurface.getColor(context)
+                val mn = GlanceTheme.colors.primary.getColor(context)
                 val dot = GlanceTheme.colors.secondary.getColor(context)
-                val alphaBg = bg.copy(alpha = settings.opacityPercent.coerceIn(45, 100) / 100f)
+                val txt = GlanceTheme.colors.onSurface.getColor(context)
 
                 val sideDp = minOf(size.width.value, size.height.value).coerceAtLeast(80f)
-                val bmpSize = (sideDp * 3f).toInt().coerceIn(280, 768)
+                val bmpSize = (sideDp * 3f).toInt().coerceIn(320, 768)
 
                 val bmp = ExpressiveCanvas.drawScallopClock(
-                    bgColor = alphaBg.toArgb(),
+                    bgColor = cardBg.toArgb(),
                     hourHandColor = hr.toArgb(),
                     minuteHandColor = mn.toArgb(),
                     accentDotColor = dot.toArgb(),
-                    textColor = mn.toArgb(),
-                    sizePx = bmpSize
+                    textColor = txt.toArgb(),
+                    sizePx = bmpSize,
+                    dialColor = dialBg.toArgb(),
+                    showDigitalHeader = true,
+                    use24Hour = settings.use24HourClock
                 )
 
                 Box(
