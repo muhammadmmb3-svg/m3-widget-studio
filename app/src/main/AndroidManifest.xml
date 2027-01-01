@@ -503,5 +503,10 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/fl_30_info" />
         </receiver>
+        <activity
+            android:name=".v3.M3V3HubActivity"
+            android:exported="true"
+            android:label="M3 Studio v3"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
     </application>
 </manifest>
