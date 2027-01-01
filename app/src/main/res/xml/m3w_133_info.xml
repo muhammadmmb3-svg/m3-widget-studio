@@ -8,6 +8,6 @@
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_m3_studio_300"
-    android:previewLayout="@layout/widget_m3_studio_300"
+    android:previewImage="@drawable/prev_m3w_133"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />
