@@ -14,6 +14,9 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.media.AudioManager
+import android.provider.AlarmClock
+import android.view.KeyEvent
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Environment
@@ -49,7 +52,7 @@ object M3FlagshipRenderer {
                 surf = ContextCompat.getColor(context, android.R.color.system_neutral1_800),
                 surf2 = ContextCompat.getColor(context, android.R.color.system_neutral1_700),
                 acc1 = ContextCompat.getColor(context, android.R.color.system_accent1_200),
-                acc2 = ContextCompat.getColor(context, android.R.color.system_accent2_200),
+                acc2 = ContextCompat.getColor(context, android.R.color.system_accent3_200),
                 acc3 = ContextCompat.getColor(context, android.R.color.system_accent1_500),
                 acc4 = ContextCompat.getColor(context, android.R.color.system_accent3_300),
                 txt = ContextCompat.getColor(context, android.R.color.system_neutral1_100),
@@ -98,6 +101,151 @@ object M3FlagshipRenderer {
     private fun diamondPath(cx: Float, cy: Float, r: Float): Path = Path().apply {
         moveTo(cx, cy - r); lineTo(cx + r, cy); lineTo(cx, cy + r); lineTo(cx - r, cy); close()
     }
+
+    private fun drawIcon(c: Canvas, name: String, cx: Float, cy: Float, r: Float, color: Int, strokeScale: Float = 0.22f) {
+        val sp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color
+            style = Paint.Style.STROKE
+            strokeWidth = (r * strokeScale).coerceAtLeast(3f)
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+        val fp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color
+            style = Paint.Style.FILL
+        }
+        when (name) {
+            "calc" -> {
+                val o = r * 0.42f; val d = r * 0.24f
+                // +
+                c.drawLine(cx - o - d, cy - o, cx - o + d, cy - o, sp)
+                c.drawLine(cx - o, cy - o - d, cx - o, cy - o + d, sp)
+                // -
+                c.drawLine(cx + o - d, cy - o, cx + o + d, cy - o, sp)
+                // x
+                c.drawLine(cx - o - d * 0.8f, cy + o - d * 0.8f, cx - o + d * 0.8f, cy + o + d * 0.8f, sp)
+                c.drawLine(cx - o + d * 0.8f, cy + o - d * 0.8f, cx - o - d * 0.8f, cy + o + d * 0.8f, sp)
+                // =
+                c.drawLine(cx + o - d, cy + o - d * 0.42f, cx + o + d, cy + o - d * 0.42f, sp)
+                c.drawLine(cx + o - d, cy + o + d * 0.42f, cx + o + d, cy + o + d * 0.42f, sp)
+            }
+            "camera" -> {
+                c.drawRoundRect(RectF(cx - r * 0.82f, cy - r * 0.48f, cx + r * 0.82f, cy + r * 0.60f), r * 0.22f, r * 0.22f, fp)
+                c.drawRoundRect(RectF(cx - r * 0.34f, cy - r * 0.72f, cx + r * 0.34f, cy - r * 0.34f), r * 0.14f, r * 0.14f, fp)
+                c.drawCircle(cx, cy + r * 0.06f, r * 0.30f, sp.apply { color = Color.argb(0, 0, 0, 0) })
+            }
+            "play" -> {
+                val p = Path().apply {
+                    moveTo(cx - r * 0.34f, cy - r * 0.50f)
+                    lineTo(cx - r * 0.34f, cy + r * 0.50f)
+                    lineTo(cx + r * 0.52f, cy)
+                    close()
+                }
+                c.drawPath(p, fp)
+            }
+            "pause" -> {
+                c.drawRoundRect(RectF(cx - r * 0.42f, cy - r * 0.48f, cx - r * 0.14f, cy + r * 0.48f), r * 0.10f, r * 0.10f, fp)
+                c.drawRoundRect(RectF(cx + r * 0.14f, cy - r * 0.48f, cx + r * 0.42f, cy + r * 0.48f), r * 0.10f, r * 0.10f, fp)
+            }
+            "prev" -> {
+                c.drawRoundRect(RectF(cx - r * 0.52f, cy - r * 0.46f, cx - r * 0.32f, cy + r * 0.46f), r * 0.08f, r * 0.08f, fp)
+                val p = Path().apply {
+                    moveTo(cx + r * 0.46f, cy - r * 0.46f)
+                    lineTo(cx + r * 0.46f, cy + r * 0.46f)
+                    lineTo(cx - r * 0.24f, cy)
+                    close()
+                }
+                c.drawPath(p, fp)
+            }
+            "next" -> {
+                c.drawRoundRect(RectF(cx + r * 0.32f, cy - r * 0.46f, cx + r * 0.52f, cy + r * 0.46f), r * 0.08f, r * 0.08f, fp)
+                val p = Path().apply {
+                    moveTo(cx - r * 0.46f, cy - r * 0.46f)
+                    lineTo(cx - r * 0.46f, cy + r * 0.46f)
+                    lineTo(cx + r * 0.24f, cy)
+                    close()
+                }
+                c.drawPath(p, fp)
+            }
+            "wifi" -> {
+                val baseY = cy + r * 0.48f
+                c.drawCircle(cx, baseY, r * 0.13f, fp)
+                c.drawArc(RectF(cx - r * 0.38f, baseY - r * 0.42f, cx + r * 0.38f, baseY + r * 0.34f), 220f, 100f, false, sp)
+                c.drawArc(RectF(cx - r * 0.72f, baseY - r * 0.78f, cx + r * 0.72f, baseY + r * 0.66f), 220f, 100f, false, sp)
+                c.drawArc(RectF(cx - r * 1.04f, baseY - r * 1.12f, cx + r * 1.04f, baseY + r * 0.98f), 220f, 100f, false, sp)
+            }
+            "bt" -> {
+                val p = Path().apply {
+                    moveTo(cx - r * 0.36f, cy - r * 0.30f)
+                    lineTo(cx + r * 0.36f, cy + r * 0.34f)
+                    lineTo(cx, cy + r * 0.68f)
+                    lineTo(cx, cy - r * 0.68f)
+                    lineTo(cx + r * 0.36f, cy - r * 0.34f)
+                    lineTo(cx - r * 0.36f, cy + r * 0.30f)
+                }
+                c.drawPath(p, sp)
+            }
+            "sun" -> {
+                c.drawCircle(cx, cy, r * 0.32f, fp)
+                for (i in 0 until 8) {
+                    val a = i * PI / 4.0
+                    c.drawLine(
+                        cx + cos(a).toFloat() * r * 0.56f, cy + sin(a).toFloat() * r * 0.56f,
+                        cx + cos(a).toFloat() * r * 0.80f, cy + sin(a).toFloat() * r * 0.80f, sp
+                    )
+                }
+            }
+            "bolt" -> {
+                val p = Path().apply {
+                    moveTo(cx + r * 0.14f, cy - r * 0.72f)
+                    lineTo(cx - r * 0.44f, cy + r * 0.08f)
+                    lineTo(cx + r * 0.02f, cy + r * 0.08f)
+                    lineTo(cx - r * 0.16f, cy + r * 0.72f)
+                    lineTo(cx + r * 0.44f, cy - r * 0.10f)
+                    lineTo(cx - r * 0.02f, cy - r * 0.10f)
+                    close()
+                }
+                c.drawPath(p, fp)
+            }
+            "mic" -> {
+                c.drawRoundRect(RectF(cx - r * 0.24f, cy - r * 0.64f, cx + r * 0.24f, cy + r * 0.14f), r * 0.24f, r * 0.24f, fp)
+                c.drawArc(RectF(cx - r * 0.48f, cy - r * 0.28f, cx + r * 0.48f, cy + r * 0.42f), 0f, 180f, false, sp)
+                c.drawLine(cx, cy + r * 0.42f, cx, cy + r * 0.72f, sp)
+            }
+            "search" -> {
+                c.drawCircle(cx - r * 0.12f, cy - r * 0.12f, r * 0.46f, sp)
+                c.drawLine(cx + r * 0.22f, cy + r * 0.22f, cx + r * 0.62f, cy + r * 0.62f, sp)
+            }
+            "clock" -> {
+                c.drawCircle(cx, cy, r * 0.62f, sp)
+                c.drawLine(cx, cy, cx, cy - r * 0.34f, sp)
+                c.drawLine(cx, cy, cx + r * 0.28f, cy + r * 0.12f, sp)
+            }
+            "music" -> {
+                c.drawCircle(cx - r * 0.26f, cy + r * 0.34f, r * 0.22f, fp)
+                c.drawCircle(cx + r * 0.32f, cy + r * 0.20f, r * 0.22f, fp)
+                c.drawLine(cx - r * 0.08f, cy + r * 0.32f, cx - r * 0.08f, cy - r * 0.44f, sp)
+                c.drawLine(cx + r * 0.50f, cy + r * 0.18f, cx + r * 0.50f, cy - r * 0.58f, sp)
+                c.drawLine(cx - r * 0.08f, cy - r * 0.44f, cx + r * 0.50f, cy - r * 0.58f, sp)
+            }
+            "sliders" -> {
+                listOf(-0.42f to 0.20f, 0f to -0.25f, 0.42f to 0.15f).forEach { (dy, kx) ->
+                    val y = cy + r * dy
+                    c.drawLine(cx - r * 0.62f, y, cx + r * 0.62f, y, sp)
+                    c.drawCircle(cx + r * kx, y, r * 0.18f, fp)
+                }
+            }
+        }
+    }
+
+    private fun drawCameraLens(c: Canvas, cx: Float, cy: Float, r: Float, bodyCol: Int, holeCol: Int) {
+        val fp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bodyCol; style = Paint.Style.FILL }
+        c.drawRoundRect(RectF(cx - r * 0.84f, cy - r * 0.46f, cx + r * 0.84f, cy + r * 0.62f), r * 0.22f, r * 0.22f, fp)
+        c.drawRoundRect(RectF(cx - r * 0.32f, cy - r * 0.70f, cx + r * 0.32f, cy - r * 0.34f), r * 0.14f, r * 0.14f, fp)
+        fp.color = holeCol
+        c.drawCircle(cx, cy + r * 0.08f, r * 0.29f, fp)
+    }
+
 
     private fun batteryPct(context: Context): Int {
         val bi = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -308,38 +456,55 @@ object M3FlagshipRenderer {
             }
             15 -> { // 8-Lobe Scallop App Wheel
                 p.color = pal.surf; c.drawPath(scallopPath(w / 2, h / 2, min(w, h) * 0.43f, min(w, h) * 0.055f, 8), p)
+                val wheelIcons = listOf("calc", "camera", "clock", "sliders", "search", "music")
                 for (i in 0 until 6) {
                     val a = i * PI / 3.0 - PI / 2.0
-                    val cx = w / 2 + cos(a).toFloat() * w * 0.27f; val cy = h / 2 + sin(a).toFloat() * h * 0.27f
-                    p.color = pal.surf2; c.drawCircle(cx, cy, w * 0.08f, p)
-                    p.color = pal.acc1; c.drawCircle(cx, cy, w * 0.028f, p)
+                    val cx = w / 2 + cos(a).toFloat() * w * 0.275f; val cy = h / 2 + sin(a).toFloat() * h * 0.275f
+                    p.color = pal.surf2; c.drawCircle(cx, cy, w * 0.085f, p)
+                    if (wheelIcons[i] == "camera") {
+                        drawCameraLens(c, cx, cy, w * 0.048f, pal.acc1, pal.surf2)
+                    } else {
+                        drawIcon(c, wheelIcons[i], cx, cy, w * 0.048f, if (i % 2 == 0) pal.acc1 else pal.acc2)
+                    }
                 }
                 p.color = pal.acc3
                 for ((dx, dy) in listOf(-14f to -14f, 14f to -14f, -14f to 14f, 14f to 14f)) {
-                    c.drawCircle(w / 2 + dx, h / 2 + dy, 8f, p)
+                    c.drawCircle(w / 2 + dx, h / 2 + dy, 8.5f, p)
                 }
             }
             16 -> { // 4-Shape Quick-Launch Row
-                p.color = pal.surf; c.drawPath(diamondPath(w * 0.14f, h * 0.5f, h * 0.40f), p)
-                c.drawPath(hexPath(w * 0.38f, h * 0.5f, h * 0.40f), p)
-                p.color = pal.acc1; c.drawRoundRect(RectF(w * 0.51f, h * 0.12f, w * 0.73f, h * 0.88f), h * 0.35f, h * 0.35f, p)
-                p.color = pal.surf; c.drawPath(scallopPath(w * 0.86f, h * 0.5f, h * 0.36f, h * 0.06f, 4), p)
-                val dots = listOf(0.14f to pal.acc1, 0.38f to pal.acc2, 0.62f to pal.dark, 0.86f to pal.acc1)
-                dots.forEach { (fx, col) -> p.color = col; c.drawCircle(w * fx, h * 0.5f, h * 0.10f, p) }
+                p.color = pal.surf; c.drawPath(diamondPath(w * 0.14f, h * 0.5f, h * 0.41f), p)
+                c.drawPath(hexPath(w * 0.38f, h * 0.5f, h * 0.41f), p)
+                p.color = pal.acc1; c.drawRoundRect(RectF(w * 0.51f, h * 0.12f, w * 0.73f, h * 0.88f), h * 0.36f, h * 0.36f, p)
+                p.color = pal.surf; c.drawPath(scallopPath(w * 0.86f, h * 0.5f, h * 0.36f, h * 0.065f, 4), p)
+                drawIcon(c, "calc", w * 0.14f, h * 0.50f, h * 0.19f, pal.acc1, 0.24f)
+                t.color = pal.acc2; t.textSize = h * 0.34f; c.drawText(dayNum, w * 0.38f, h * 0.62f, t)
+                drawCameraLens(c, w * 0.62f, h * 0.50f, h * 0.20f, pal.dark, pal.acc1)
+                drawIcon(c, "sun", w * 0.86f, h * 0.50f, h * 0.19f, pal.acc1, 0.22f)
             }
             17 -> { // Clover 4-Tile Hub
                 p.color = pal.surf; c.drawPath(scallopPath(w / 2, h / 2, min(w, h) * 0.41f, min(w, h) * 0.08f, 4), p)
-                val cs = listOf(Triple(0.35f, 0.35f, pal.acc1), Triple(0.65f, 0.35f, pal.acc2), Triple(0.35f, 0.65f, pal.acc2), Triple(0.65f, 0.65f, pal.acc1))
-                cs.forEach { (fx, fy, col) -> p.color = col; c.drawCircle(w * fx, h * fy, w * 0.12f, p) }
+                val cs = listOf(
+                    Triple(0.35f, 0.35f, "wifi" to pal.acc1),
+                    Triple(0.65f, 0.35f, "bt" to pal.acc2),
+                    Triple(0.35f, 0.65f, "sun" to pal.acc2),
+                    Triple(0.65f, 0.65f, "bolt" to pal.acc1)
+                )
+                cs.forEach { (fx, fy, pair) ->
+                    p.color = pair.second; c.drawCircle(w * fx, h * fy, w * 0.125f, p)
+                    drawIcon(c, pair.first, w * fx, h * fy, w * 0.068f, pal.dark, 0.24f)
+                }
             }
             18 -> { // Bento Search Pill
                 p.color = pal.surf; c.drawRoundRect(RectF(w * 0.02f, h * 0.12f, w * 0.98f, h * 0.88f), h * 0.38f, h * 0.38f, p)
                 p.style = Paint.Style.STROKE; p.color = pal.acc3; p.strokeWidth = 6f
                 c.drawRoundRect(RectF(w * 0.02f, h * 0.12f, w * 0.98f, h * 0.88f), h * 0.38f, h * 0.38f, p)
                 p.style = Paint.Style.FILL; p.color = pal.acc1; c.drawCircle(w * 0.11f, h * 0.5f, h * 0.27f, p)
-                t.color = pal.dark; t.textSize = h * 0.34f; c.drawText("G", w * 0.11f, h * 0.62f, t)
-                t.color = pal.txt; t.textSize = h * 0.24f; c.drawText("Search", w * 0.34f, h * 0.58f, t)
-                p.color = pal.acc2; c.drawRoundRect(RectF(w * 0.88f, h * 0.28f, w * 0.92f, h * 0.66f), 14f, 14f, p)
+                drawIcon(c, "search", w * 0.11f, h * 0.5f, h * 0.15f, pal.dark, 0.24f)
+                t.color = pal.txt; t.textSize = h * 0.24f; t.textAlign = Paint.Align.LEFT
+                c.drawText("Search", w * 0.21f, h * 0.58f, t); t.textAlign = Paint.Align.CENTER
+                p.color = pal.surf2; c.drawCircle(w * 0.89f, h * 0.5f, h * 0.24f, p)
+                drawIcon(c, "mic", w * 0.89f, h * 0.5f, h * 0.15f, pal.acc2, 0.24f)
             }
             19 -> { // Wordmark Launch Tile
                 p.color = pal.surf; c.drawRoundRect(RectF(0f, 0f, w, h), w * 0.2f, w * 0.2f, p)
@@ -389,8 +554,14 @@ object M3FlagshipRenderer {
             }
             25 -> { // Expressive Control Bar
                 p.color = pal.surf; c.drawRoundRect(RectF(w * 0.02f, h * 0.12f, w * 0.98f, h * 0.88f), h * 0.38f, h * 0.38f, p)
-                listOf(0.16f, 0.36f, 0.64f, 0.84f).forEach { fx -> p.color = pal.surf2; c.drawCircle(w * fx, h * 0.5f, h * 0.22f, p) }
+                val barItems = listOf(0.16f to "wifi", 0.34f to "prev", 0.66f to "next", 0.84f to "bt")
+                barItems.forEach { (fx, icon) ->
+                    p.color = pal.surf2; c.drawCircle(w * fx, h * 0.5f, h * 0.22f, p)
+                    drawIcon(c, icon, w * fx, h * 0.5f, h * 0.12f, pal.acc2, 0.24f)
+                }
                 p.color = pal.acc1; c.drawPath(scallopPath(w * 0.5f, h * 0.5f, h * 0.36f, h * 0.05f, 8), p)
+                val isPlaying = counter(context, "fl_media_playing", 0) == 1
+                drawIcon(c, if (isPlaying) "pause" else "play", w * 0.5f, h * 0.5f, h * 0.16f, pal.dark, 0.24f)
             }
             26 -> { // Scallop Moon Phase
                 p.color = pal.surf; c.drawPath(scallopPath(w / 2, h / 2, min(w, h) * 0.43f, min(w, h) * 0.04f, 10), p)
@@ -401,14 +572,19 @@ object M3FlagshipRenderer {
                 t.color = pal.txt; t.textSize = w * 0.08f; c.drawText(if (age < 14.8) "WAXING" else "WANING", w / 2, h * 0.80f, t)
             }
             27 -> { // Scallop Media Pill
+                val isPlaying = counter(context, "fl_media_playing", 0) == 1
                 p.color = pal.surf; c.drawRoundRect(RectF(w * 0.02f, h * 0.10f, w * 0.98f, h * 0.90f), h * 0.40f, h * 0.40f, p)
-                p.color = pal.acc2; c.drawCircle(w * 0.12f, h * 0.5f, h * 0.32f, p)
-                t.color = pal.txt; t.textSize = h * 0.17f; c.drawText("NOW PLAYING", w * 0.42f, h * 0.56f, t)
-                p.color = pal.surf2; c.drawRoundRect(RectF(w * 0.66f, h * 0.22f, w * 0.95f, h * 0.78f), h * 0.28f, h * 0.28f, p)
-                p.color = pal.acc1; c.drawPath(scallopPath(w * 0.805f, h * 0.50f, h * 0.28f, h * 0.04f, 8), p)
-                p.color = pal.dark
-                val tri = Path().apply { moveTo(w * 0.79f, h * 0.41f); lineTo(w * 0.79f, h * 0.59f); lineTo(w * 0.835f, h * 0.50f); close() }
-                c.drawPath(tri, p)
+                p.color = pal.acc2; c.drawCircle(w * 0.12f, h * 0.5f, h * 0.31f, p)
+                drawIcon(c, "music", w * 0.12f, h * 0.5f, h * 0.16f, pal.dark, 0.22f)
+                t.textAlign = Paint.Align.LEFT
+                t.color = pal.txt; t.textSize = h * 0.19f; c.drawText(if (isPlaying) "Playing" else "Tap to play", w * 0.22f, h * 0.48f, t)
+                t.color = pal.acc2; t.textSize = h * 0.13f; c.drawText("Media control", w * 0.22f, h * 0.67f, t)
+                t.textAlign = Paint.Align.CENTER
+                p.color = pal.acc2; c.drawRoundRect(RectF(w * 0.64f, h * 0.22f, w * 0.95f, h * 0.78f), h * 0.28f, h * 0.28f, p)
+                drawIcon(c, "prev", w * 0.695f, h * 0.50f, h * 0.11f, pal.dark)
+                drawIcon(c, "next", w * 0.905f, h * 0.50f, h * 0.11f, pal.dark)
+                p.color = pal.acc1; c.drawPath(scallopPath(w * 0.80f, h * 0.50f, h * 0.30f, h * 0.042f, 8), p)
+                drawIcon(c, if (isPlaying) "pause" else "play", w * 0.80f, h * 0.50f, h * 0.14f, pal.dark)
             }
             28 -> { // Chai Cup Tally
                 val cnt = counter(context, "fl_chai", 2)
@@ -429,13 +605,12 @@ object M3FlagshipRenderer {
                 t.color = pal.dark; t.textSize = w * 0.08f; c.drawText("GLASSES", w / 2, h * 0.80f, t)
             }
             30 -> { // Focus Capsule Timer
+                val active = counter(context, "fl_focus_on", 0) == 1
                 p.color = pal.surf; c.drawRoundRect(RectF(0f, 0f, w, h), h * 0.24f, h * 0.24f, p)
-                t.color = pal.acc1; t.textSize = h * 0.34f; c.drawText("25:00", w * 0.30f, h * 0.54f, t)
-                t.color = pal.acc2; t.textSize = h * 0.10f; c.drawText("FOCUS SESSION", w * 0.30f, h * 0.76f, t)
-                p.color = pal.acc1; c.drawPath(scallopPath(w * 0.78f, h * 0.50f, h * 0.32f, h * 0.04f, 8), p)
-                p.color = pal.dark
-                val tri = Path().apply { moveTo(w * 0.75f, h * 0.38f); lineTo(w * 0.75f, h * 0.62f); lineTo(w * 0.83f, h * 0.50f); close() }
-                c.drawPath(tri, p)
+                t.color = if (active) pal.acc2 else pal.acc1; t.textSize = h * 0.34f; c.drawText("25:00", w * 0.30f, h * 0.54f, t)
+                t.color = pal.acc2; t.textSize = h * 0.10f; c.drawText(if (active) "FOCUS ACTIVE" else "TAP TO START", w * 0.30f, h * 0.76f, t)
+                p.color = if (active) pal.acc2 else pal.acc1; c.drawPath(scallopPath(w * 0.78f, h * 0.50f, h * 0.32f, h * 0.04f, 8), p)
+                drawIcon(c, if (active) "pause" else "play", w * 0.78f, h * 0.50f, h * 0.16f, pal.dark)
             }
             else -> { // 8 Dot-Matrix Digital Clock
                 p.color = pal.surf; c.drawRoundRect(RectF(0f, 0f, w, h), h * 0.24f, h * 0.24f, p)
@@ -461,8 +636,23 @@ open class BaseFlagshipWidget(
         super.onReceive(context, intent)
         if (intent.action == ACTION_FL_TAP) {
             when (wid) {
+                1, 2, 3, 4, 5, 6, 7, 8 -> runCatching {
+                    context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                18 -> runCatching {
+                    context.startActivity(Intent(Intent.ACTION_WEB_SEARCH).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                25, 27 -> {
+                    M3FlagshipRenderer.bump(context, "fl_media_playing", 1)
+                    runCatching {
+                        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                    }
+                }
                 28 -> M3FlagshipRenderer.bump(context, "fl_chai", 6)
                 29 -> M3FlagshipRenderer.bump(context, "fl_water", 8)
+                30 -> M3FlagshipRenderer.bump(context, "fl_focus_on", 1)
             }
             val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
             if (id != AppWidgetManager.INVALID_APPWIDGET_ID) {
