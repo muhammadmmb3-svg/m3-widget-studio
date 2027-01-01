@@ -132,7 +132,7 @@ object M3FlagshipRenderer {
             "camera" -> {
                 c.drawRoundRect(RectF(cx - r * 0.82f, cy - r * 0.48f, cx + r * 0.82f, cy + r * 0.60f), r * 0.22f, r * 0.22f, fp)
                 c.drawRoundRect(RectF(cx - r * 0.34f, cy - r * 0.72f, cx + r * 0.34f, cy - r * 0.34f), r * 0.14f, r * 0.14f, fp)
-                c.drawCircle(cx, cy + r * 0.06f, r * 0.30f, sp.apply { color = Color.argb(0, 0, 0, 0) })
+                c.drawCircle(cx, cy + r * 0.06f, r * 0.30f, sp.apply { this.color = Color.argb(0, 0, 0, 0) })
             }
             "play" -> {
                 val p = Path().apply {
