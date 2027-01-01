@@ -176,5 +176,3305 @@
             <receiver android:name=".studio300.M3StudioSquareWidget" android:exported="true" android:label="M3 Studio 300 (Square)"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/m3_studio_square_info" /></receiver>
         <receiver android:name=".studio300.M3StudioWideWidget" android:exported="true" android:label="M3 Studio 300 (Wide)"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/m3_studio_wide_info" /></receiver>
         <receiver android:name=".studio300.M3StudioTallWidget" android:exported="true" android:label="M3 Studio 300 (Tall)"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/m3_studio_tall_info" /></receiver>
+        <receiver
+            android:name=".studio300.M3W001"
+            android:exported="true"
+            android:label="Clock • Rounded #001">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_001_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W002"
+            android:exported="true"
+            android:label="Clock • Pill #002">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_002_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W003"
+            android:exported="true"
+            android:label="Clock • Scallop #003">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_003_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W004"
+            android:exported="true"
+            android:label="Clock • Tall #004">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_004_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W005"
+            android:exported="true"
+            android:label="Clock • Minimal #005">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_005_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W006"
+            android:exported="true"
+            android:label="Clock • Arch #006">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_006_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W007"
+            android:exported="true"
+            android:label="Analog • Rounded #007">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_007_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W008"
+            android:exported="true"
+            android:label="Analog • Pill #008">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_008_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W009"
+            android:exported="true"
+            android:label="Analog • Scallop #009">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_009_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W010"
+            android:exported="true"
+            android:label="Analog • Tall #010">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_010_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W011"
+            android:exported="true"
+            android:label="Analog • Minimal #011">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_011_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W012"
+            android:exported="true"
+            android:label="Analog • Arch #012">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_012_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W013"
+            android:exported="true"
+            android:label="Weather • Rounded #013">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_013_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W014"
+            android:exported="true"
+            android:label="Weather • Pill #014">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_014_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W015"
+            android:exported="true"
+            android:label="Weather • Scallop #015">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_015_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W016"
+            android:exported="true"
+            android:label="Weather • Tall #016">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_016_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W017"
+            android:exported="true"
+            android:label="Weather • Minimal #017">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_017_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W018"
+            android:exported="true"
+            android:label="Weather • Arch #018">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_018_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W019"
+            android:exported="true"
+            android:label="This Week • Rounded #019">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_019_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W020"
+            android:exported="true"
+            android:label="This Week • Pill #020">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_020_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W021"
+            android:exported="true"
+            android:label="This Week • Scallop #021">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_021_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W022"
+            android:exported="true"
+            android:label="This Week • Tall #022">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_022_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W023"
+            android:exported="true"
+            android:label="This Week • Minimal #023">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_023_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W024"
+            android:exported="true"
+            android:label="This Week • Arch #024">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_024_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W025"
+            android:exported="true"
+            android:label="Battery • Rounded #025">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_025_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W026"
+            android:exported="true"
+            android:label="Battery • Pill #026">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_026_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W027"
+            android:exported="true"
+            android:label="Battery • Scallop #027">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_027_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W028"
+            android:exported="true"
+            android:label="Battery • Tall #028">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_028_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W029"
+            android:exported="true"
+            android:label="Battery • Minimal #029">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_029_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W030"
+            android:exported="true"
+            android:label="Battery • Arch #030">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_030_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W031"
+            android:exported="true"
+            android:label="Now Playing • Rounded #031">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_031_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W032"
+            android:exported="true"
+            android:label="Now Playing • Pill #032">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_032_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W033"
+            android:exported="true"
+            android:label="Now Playing • Scallop #033">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_033_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W034"
+            android:exported="true"
+            android:label="Now Playing • Tall #034">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_034_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W035"
+            android:exported="true"
+            android:label="Now Playing • Minimal #035">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_035_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W036"
+            android:exported="true"
+            android:label="Now Playing • Arch #036">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_036_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W037"
+            android:exported="true"
+            android:label="Calendar • Rounded #037">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_037_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W038"
+            android:exported="true"
+            android:label="Calendar • Pill #038">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_038_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W039"
+            android:exported="true"
+            android:label="Calendar • Scallop #039">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_039_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W040"
+            android:exported="true"
+            android:label="Calendar • Tall #040">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_040_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W041"
+            android:exported="true"
+            android:label="Calendar • Minimal #041">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_041_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W042"
+            android:exported="true"
+            android:label="Calendar • Arch #042">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_042_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W043"
+            android:exported="true"
+            android:label="Agenda • Rounded #043">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_043_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W044"
+            android:exported="true"
+            android:label="Agenda • Pill #044">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_044_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W045"
+            android:exported="true"
+            android:label="Agenda • Scallop #045">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_045_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W046"
+            android:exported="true"
+            android:label="Agenda • Tall #046">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_046_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W047"
+            android:exported="true"
+            android:label="Agenda • Minimal #047">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_047_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W048"
+            android:exported="true"
+            android:label="Agenda • Arch #048">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_048_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W049"
+            android:exported="true"
+            android:label="Steps • Rounded #049">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_049_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W050"
+            android:exported="true"
+            android:label="Steps • Pill #050">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_050_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W051"
+            android:exported="true"
+            android:label="Steps • Scallop #051">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_051_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W052"
+            android:exported="true"
+            android:label="Steps • Tall #052">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_052_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W053"
+            android:exported="true"
+            android:label="Steps • Minimal #053">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_053_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W054"
+            android:exported="true"
+            android:label="Steps • Arch #054">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_054_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W055"
+            android:exported="true"
+            android:label="Heart Rate • Rounded #055">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_055_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W056"
+            android:exported="true"
+            android:label="Heart Rate • Pill #056">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_056_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W057"
+            android:exported="true"
+            android:label="Heart Rate • Scallop #057">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_057_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W058"
+            android:exported="true"
+            android:label="Heart Rate • Tall #058">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_058_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W059"
+            android:exported="true"
+            android:label="Heart Rate • Minimal #059">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_059_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W060"
+            android:exported="true"
+            android:label="Heart Rate • Arch #060">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_060_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W061"
+            android:exported="true"
+            android:label="Sleep • Rounded #061">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_061_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W062"
+            android:exported="true"
+            android:label="Sleep • Pill #062">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_062_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W063"
+            android:exported="true"
+            android:label="Sleep • Scallop #063">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_063_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W064"
+            android:exported="true"
+            android:label="Sleep • Tall #064">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_064_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W065"
+            android:exported="true"
+            android:label="Sleep • Minimal #065">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_065_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W066"
+            android:exported="true"
+            android:label="Sleep • Arch #066">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_066_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W067"
+            android:exported="true"
+            android:label="Water • Rounded #067">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_067_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W068"
+            android:exported="true"
+            android:label="Water • Pill #068">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_068_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W069"
+            android:exported="true"
+            android:label="Water • Scallop #069">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_069_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W070"
+            android:exported="true"
+            android:label="Water • Tall #070">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_070_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W071"
+            android:exported="true"
+            android:label="Water • Minimal #071">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_071_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W072"
+            android:exported="true"
+            android:label="Water • Arch #072">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_072_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W073"
+            android:exported="true"
+            android:label="Prayer Times • Rounded #073">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_073_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W074"
+            android:exported="true"
+            android:label="Prayer Times • Pill #074">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_074_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W075"
+            android:exported="true"
+            android:label="Prayer Times • Scallop #075">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_075_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W076"
+            android:exported="true"
+            android:label="Prayer Times • Tall #076">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_076_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W077"
+            android:exported="true"
+            android:label="Prayer Times • Minimal #077">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_077_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W078"
+            android:exported="true"
+            android:label="Prayer Times • Arch #078">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_078_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W079"
+            android:exported="true"
+            android:label="Chai Tracker • Rounded #079">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_079_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W080"
+            android:exported="true"
+            android:label="Chai Tracker • Pill #080">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_080_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W081"
+            android:exported="true"
+            android:label="Chai Tracker • Scallop #081">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_081_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W082"
+            android:exported="true"
+            android:label="Chai Tracker • Tall #082">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_082_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W083"
+            android:exported="true"
+            android:label="Chai Tracker • Minimal #083">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_083_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W084"
+            android:exported="true"
+            android:label="Chai Tracker • Arch #084">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_084_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W085"
+            android:exported="true"
+            android:label="YouTube • Rounded #085">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_085_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W086"
+            android:exported="true"
+            android:label="YouTube • Pill #086">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_086_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W087"
+            android:exported="true"
+            android:label="YouTube • Scallop #087">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_087_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W088"
+            android:exported="true"
+            android:label="YouTube • Tall #088">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_088_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W089"
+            android:exported="true"
+            android:label="YouTube • Minimal #089">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_089_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W090"
+            android:exported="true"
+            android:label="YouTube • Arch #090">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_090_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W091"
+            android:exported="true"
+            android:label="Fastboot • Rounded #091">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_091_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W092"
+            android:exported="true"
+            android:label="Fastboot • Pill #092">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_092_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W093"
+            android:exported="true"
+            android:label="Fastboot • Scallop #093">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_093_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W094"
+            android:exported="true"
+            android:label="Fastboot • Tall #094">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_094_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W095"
+            android:exported="true"
+            android:label="Fastboot • Minimal #095">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_095_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W096"
+            android:exported="true"
+            android:label="Fastboot • Arch #096">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_096_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W097"
+            android:exported="true"
+            android:label="Search • Rounded #097">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_097_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W098"
+            android:exported="true"
+            android:label="Search • Pill #098">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_098_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W099"
+            android:exported="true"
+            android:label="Search • Scallop #099">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_099_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W100"
+            android:exported="true"
+            android:label="Search • Tall #100">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_100_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W101"
+            android:exported="true"
+            android:label="Search • Minimal #101">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_101_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W102"
+            android:exported="true"
+            android:label="Search • Arch #102">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_102_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W103"
+            android:exported="true"
+            android:label="Wi-Fi • Rounded #103">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_103_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W104"
+            android:exported="true"
+            android:label="Wi-Fi • Pill #104">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_104_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W105"
+            android:exported="true"
+            android:label="Wi-Fi • Scallop #105">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_105_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W106"
+            android:exported="true"
+            android:label="Wi-Fi • Tall #106">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_106_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W107"
+            android:exported="true"
+            android:label="Wi-Fi • Minimal #107">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_107_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W108"
+            android:exported="true"
+            android:label="Wi-Fi • Arch #108">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_108_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W109"
+            android:exported="true"
+            android:label="Bluetooth • Rounded #109">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_109_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W110"
+            android:exported="true"
+            android:label="Bluetooth • Pill #110">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_110_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W111"
+            android:exported="true"
+            android:label="Bluetooth • Scallop #111">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_111_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W112"
+            android:exported="true"
+            android:label="Bluetooth • Tall #112">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_112_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W113"
+            android:exported="true"
+            android:label="Bluetooth • Minimal #113">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_113_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W114"
+            android:exported="true"
+            android:label="Bluetooth • Arch #114">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_114_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W115"
+            android:exported="true"
+            android:label="Flashlight • Rounded #115">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_115_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W116"
+            android:exported="true"
+            android:label="Flashlight • Pill #116">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_116_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W117"
+            android:exported="true"
+            android:label="Flashlight • Scallop #117">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_117_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W118"
+            android:exported="true"
+            android:label="Flashlight • Tall #118">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_118_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W119"
+            android:exported="true"
+            android:label="Flashlight • Minimal #119">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_119_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W120"
+            android:exported="true"
+            android:label="Flashlight • Arch #120">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_120_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W121"
+            android:exported="true"
+            android:label="Airplane • Rounded #121">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_121_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W122"
+            android:exported="true"
+            android:label="Airplane • Pill #122">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_122_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W123"
+            android:exported="true"
+            android:label="Airplane • Scallop #123">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_123_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W124"
+            android:exported="true"
+            android:label="Airplane • Tall #124">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_124_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W125"
+            android:exported="true"
+            android:label="Airplane • Minimal #125">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_125_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W126"
+            android:exported="true"
+            android:label="Airplane • Arch #126">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_126_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W127"
+            android:exported="true"
+            android:label="Notes • Rounded #127">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_127_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W128"
+            android:exported="true"
+            android:label="Notes • Pill #128">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_128_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W129"
+            android:exported="true"
+            android:label="Notes • Scallop #129">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_129_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W130"
+            android:exported="true"
+            android:label="Notes • Tall #130">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_130_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W131"
+            android:exported="true"
+            android:label="Notes • Minimal #131">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_131_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W132"
+            android:exported="true"
+            android:label="Notes • Arch #132">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_132_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W133"
+            android:exported="true"
+            android:label="Reminder • Rounded #133">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_133_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W134"
+            android:exported="true"
+            android:label="Reminder • Pill #134">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_134_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W135"
+            android:exported="true"
+            android:label="Reminder • Scallop #135">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_135_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W136"
+            android:exported="true"
+            android:label="Reminder • Tall #136">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_136_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W137"
+            android:exported="true"
+            android:label="Reminder • Minimal #137">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_137_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W138"
+            android:exported="true"
+            android:label="Reminder • Arch #138">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_138_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W139"
+            android:exported="true"
+            android:label="Timer • Rounded #139">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_139_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W140"
+            android:exported="true"
+            android:label="Timer • Pill #140">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_140_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W141"
+            android:exported="true"
+            android:label="Timer • Scallop #141">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_141_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W142"
+            android:exported="true"
+            android:label="Timer • Tall #142">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_142_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W143"
+            android:exported="true"
+            android:label="Timer • Minimal #143">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_143_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W144"
+            android:exported="true"
+            android:label="Timer • Arch #144">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_144_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W145"
+            android:exported="true"
+            android:label="Stopwatch • Rounded #145">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_145_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W146"
+            android:exported="true"
+            android:label="Stopwatch • Pill #146">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_146_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W147"
+            android:exported="true"
+            android:label="Stopwatch • Scallop #147">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_147_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W148"
+            android:exported="true"
+            android:label="Stopwatch • Tall #148">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_148_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W149"
+            android:exported="true"
+            android:label="Stopwatch • Minimal #149">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_149_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W150"
+            android:exported="true"
+            android:label="Stopwatch • Arch #150">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_150_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W151"
+            android:exported="true"
+            android:label="Currency • Rounded #151">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_151_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W152"
+            android:exported="true"
+            android:label="Currency • Pill #152">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_152_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W153"
+            android:exported="true"
+            android:label="Currency • Scallop #153">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_153_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W154"
+            android:exported="true"
+            android:label="Currency • Tall #154">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_154_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W155"
+            android:exported="true"
+            android:label="Currency • Minimal #155">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_155_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W156"
+            android:exported="true"
+            android:label="Currency • Arch #156">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_156_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W157"
+            android:exported="true"
+            android:label="Budget • Rounded #157">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_157_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W158"
+            android:exported="true"
+            android:label="Budget • Pill #158">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_158_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W159"
+            android:exported="true"
+            android:label="Budget • Scallop #159">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_159_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W160"
+            android:exported="true"
+            android:label="Budget • Tall #160">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_160_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W161"
+            android:exported="true"
+            android:label="Budget • Minimal #161">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_161_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W162"
+            android:exported="true"
+            android:label="Budget • Arch #162">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_162_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W163"
+            android:exported="true"
+            android:label="Savings • Rounded #163">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_163_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W164"
+            android:exported="true"
+            android:label="Savings • Pill #164">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_164_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W165"
+            android:exported="true"
+            android:label="Savings • Scallop #165">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_165_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W166"
+            android:exported="true"
+            android:label="Savings • Tall #166">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_166_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W167"
+            android:exported="true"
+            android:label="Savings • Minimal #167">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_167_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W168"
+            android:exported="true"
+            android:label="Savings • Arch #168">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_168_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W169"
+            android:exported="true"
+            android:label="Gaming • Rounded #169">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_169_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W170"
+            android:exported="true"
+            android:label="Gaming • Pill #170">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_170_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W171"
+            android:exported="true"
+            android:label="Gaming • Scallop #171">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_171_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W172"
+            android:exported="true"
+            android:label="Gaming • Tall #172">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_172_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W173"
+            android:exported="true"
+            android:label="Gaming • Minimal #173">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_173_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W174"
+            android:exported="true"
+            android:label="Gaming • Arch #174">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_174_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W175"
+            android:exported="true"
+            android:label="Moon Phase • Rounded #175">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_175_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W176"
+            android:exported="true"
+            android:label="Moon Phase • Pill #176">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_176_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W177"
+            android:exported="true"
+            android:label="Moon Phase • Scallop #177">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_177_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W178"
+            android:exported="true"
+            android:label="Moon Phase • Tall #178">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_178_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W179"
+            android:exported="true"
+            android:label="Moon Phase • Minimal #179">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_179_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W180"
+            android:exported="true"
+            android:label="Moon Phase • Arch #180">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_180_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W181"
+            android:exported="true"
+            android:label="Air Quality • Rounded #181">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_181_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W182"
+            android:exported="true"
+            android:label="Air Quality • Pill #182">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_182_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W183"
+            android:exported="true"
+            android:label="Air Quality • Scallop #183">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_183_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W184"
+            android:exported="true"
+            android:label="Air Quality • Tall #184">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_184_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W185"
+            android:exported="true"
+            android:label="Air Quality • Minimal #185">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_185_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W186"
+            android:exported="true"
+            android:label="Air Quality • Arch #186">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_186_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W187"
+            android:exported="true"
+            android:label="Screen Time • Rounded #187">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_187_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W188"
+            android:exported="true"
+            android:label="Screen Time • Pill #188">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_188_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W189"
+            android:exported="true"
+            android:label="Screen Time • Scallop #189">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_189_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W190"
+            android:exported="true"
+            android:label="Screen Time • Tall #190">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_190_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W191"
+            android:exported="true"
+            android:label="Screen Time • Minimal #191">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_191_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W192"
+            android:exported="true"
+            android:label="Screen Time • Arch #192">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_192_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W193"
+            android:exported="true"
+            android:label="Habit • Rounded #193">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_193_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W194"
+            android:exported="true"
+            android:label="Habit • Pill #194">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_194_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W195"
+            android:exported="true"
+            android:label="Habit • Scallop #195">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_195_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W196"
+            android:exported="true"
+            android:label="Habit • Tall #196">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_196_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W197"
+            android:exported="true"
+            android:label="Habit • Minimal #197">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_197_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W198"
+            android:exported="true"
+            android:label="Habit • Arch #198">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_198_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W199"
+            android:exported="true"
+            android:label="Parcel • Rounded #199">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_199_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W200"
+            android:exported="true"
+            android:label="Parcel • Pill #200">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_200_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W201"
+            android:exported="true"
+            android:label="Parcel • Scallop #201">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_201_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W202"
+            android:exported="true"
+            android:label="Parcel • Tall #202">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_202_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W203"
+            android:exported="true"
+            android:label="Parcel • Minimal #203">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_203_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W204"
+            android:exported="true"
+            android:label="Parcel • Arch #204">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_204_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W205"
+            android:exported="true"
+            android:label="Maps • Rounded #205">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_205_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W206"
+            android:exported="true"
+            android:label="Maps • Pill #206">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_206_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W207"
+            android:exported="true"
+            android:label="Maps • Scallop #207">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_207_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W208"
+            android:exported="true"
+            android:label="Maps • Tall #208">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_208_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W209"
+            android:exported="true"
+            android:label="Maps • Minimal #209">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_209_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W210"
+            android:exported="true"
+            android:label="Maps • Arch #210">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_210_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W211"
+            android:exported="true"
+            android:label="Contacts • Rounded #211">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_211_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W212"
+            android:exported="true"
+            android:label="Contacts • Pill #212">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_212_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W213"
+            android:exported="true"
+            android:label="Contacts • Scallop #213">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_213_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W214"
+            android:exported="true"
+            android:label="Contacts • Tall #214">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_214_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W215"
+            android:exported="true"
+            android:label="Contacts • Minimal #215">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_215_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W216"
+            android:exported="true"
+            android:label="Contacts • Arch #216">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_216_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W217"
+            android:exported="true"
+            android:label="Photo • Rounded #217">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_217_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W218"
+            android:exported="true"
+            android:label="Photo • Pill #218">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_218_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W219"
+            android:exported="true"
+            android:label="Photo • Scallop #219">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_219_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W220"
+            android:exported="true"
+            android:label="Photo • Tall #220">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_220_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W221"
+            android:exported="true"
+            android:label="Photo • Minimal #221">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_221_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W222"
+            android:exported="true"
+            android:label="Photo • Arch #222">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_222_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W223"
+            android:exported="true"
+            android:label="Quote • Rounded #223">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_223_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W224"
+            android:exported="true"
+            android:label="Quote • Pill #224">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_224_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W225"
+            android:exported="true"
+            android:label="Quote • Scallop #225">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_225_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W226"
+            android:exported="true"
+            android:label="Quote • Tall #226">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_226_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W227"
+            android:exported="true"
+            android:label="Quote • Minimal #227">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_227_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W228"
+            android:exported="true"
+            android:label="Quote • Arch #228">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_228_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W229"
+            android:exported="true"
+            android:label="Countdown • Rounded #229">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_229_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W230"
+            android:exported="true"
+            android:label="Countdown • Pill #230">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_230_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W231"
+            android:exported="true"
+            android:label="Countdown • Scallop #231">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_231_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W232"
+            android:exported="true"
+            android:label="Countdown • Tall #232">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_232_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W233"
+            android:exported="true"
+            android:label="Countdown • Minimal #233">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_233_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W234"
+            android:exported="true"
+            android:label="Countdown • Arch #234">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_234_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W235"
+            android:exported="true"
+            android:label="Storage • Rounded #235">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_235_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W236"
+            android:exported="true"
+            android:label="Storage • Pill #236">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_236_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W237"
+            android:exported="true"
+            android:label="Storage • Scallop #237">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_237_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W238"
+            android:exported="true"
+            android:label="Storage • Tall #238">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_238_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W239"
+            android:exported="true"
+            android:label="Storage • Minimal #239">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_239_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W240"
+            android:exported="true"
+            android:label="Storage • Arch #240">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_240_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W241"
+            android:exported="true"
+            android:label="RAM • Rounded #241">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_241_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W242"
+            android:exported="true"
+            android:label="RAM • Pill #242">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_242_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W243"
+            android:exported="true"
+            android:label="RAM • Scallop #243">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_243_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W244"
+            android:exported="true"
+            android:label="RAM • Tall #244">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_244_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W245"
+            android:exported="true"
+            android:label="RAM • Minimal #245">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_245_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W246"
+            android:exported="true"
+            android:label="RAM • Arch #246">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_246_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W247"
+            android:exported="true"
+            android:label="CPU Temp • Rounded #247">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_247_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W248"
+            android:exported="true"
+            android:label="CPU Temp • Pill #248">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_248_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W249"
+            android:exported="true"
+            android:label="CPU Temp • Scallop #249">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_249_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W250"
+            android:exported="true"
+            android:label="CPU Temp • Tall #250">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_250_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W251"
+            android:exported="true"
+            android:label="CPU Temp • Minimal #251">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_251_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W252"
+            android:exported="true"
+            android:label="CPU Temp • Arch #252">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_252_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W253"
+            android:exported="true"
+            android:label="Mobile Data • Rounded #253">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_253_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W254"
+            android:exported="true"
+            android:label="Mobile Data • Pill #254">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_254_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W255"
+            android:exported="true"
+            android:label="Mobile Data • Scallop #255">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_255_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W256"
+            android:exported="true"
+            android:label="Mobile Data • Tall #256">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_256_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W257"
+            android:exported="true"
+            android:label="Mobile Data • Minimal #257">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_257_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W258"
+            android:exported="true"
+            android:label="Mobile Data • Arch #258">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_258_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W259"
+            android:exported="true"
+            android:label="Hotspot • Rounded #259">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_259_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W260"
+            android:exported="true"
+            android:label="Hotspot • Pill #260">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_260_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W261"
+            android:exported="true"
+            android:label="Hotspot • Scallop #261">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_261_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W262"
+            android:exported="true"
+            android:label="Hotspot • Tall #262">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_262_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W263"
+            android:exported="true"
+            android:label="Hotspot • Minimal #263">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_263_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W264"
+            android:exported="true"
+            android:label="Hotspot • Arch #264">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_264_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W265"
+            android:exported="true"
+            android:label="Alarm • Rounded #265">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_265_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W266"
+            android:exported="true"
+            android:label="Alarm • Pill #266">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_266_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W267"
+            android:exported="true"
+            android:label="Alarm • Scallop #267">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_267_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W268"
+            android:exported="true"
+            android:label="Alarm • Tall #268">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_268_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W269"
+            android:exported="true"
+            android:label="Alarm • Minimal #269">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_269_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W270"
+            android:exported="true"
+            android:label="Alarm • Arch #270">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_270_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W271"
+            android:exported="true"
+            android:label="World Clock • Rounded #271">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_271_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W272"
+            android:exported="true"
+            android:label="World Clock • Pill #272">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_272_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W273"
+            android:exported="true"
+            android:label="World Clock • Scallop #273">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_273_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W274"
+            android:exported="true"
+            android:label="World Clock • Tall #274">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_274_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W275"
+            android:exported="true"
+            android:label="World Clock • Minimal #275">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_275_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W276"
+            android:exported="true"
+            android:label="World Clock • Arch #276">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_276_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W277"
+            android:exported="true"
+            android:label="Sunset • Rounded #277">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_277_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W278"
+            android:exported="true"
+            android:label="Sunset • Pill #278">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_278_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W279"
+            android:exported="true"
+            android:label="Sunset • Scallop #279">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_279_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W280"
+            android:exported="true"
+            android:label="Sunset • Tall #280">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_280_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W281"
+            android:exported="true"
+            android:label="Sunset • Minimal #281">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_281_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W282"
+            android:exported="true"
+            android:label="Sunset • Arch #282">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_282_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W283"
+            android:exported="true"
+            android:label="Rain • Rounded #283">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_283_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W284"
+            android:exported="true"
+            android:label="Rain • Pill #284">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_284_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W285"
+            android:exported="true"
+            android:label="Rain • Scallop #285">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_285_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W286"
+            android:exported="true"
+            android:label="Rain • Tall #286">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_286_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W287"
+            android:exported="true"
+            android:label="Rain • Minimal #287">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_287_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W288"
+            android:exported="true"
+            android:label="Rain • Arch #288">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_288_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W289"
+            android:exported="true"
+            android:label="Workout • Rounded #289">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_289_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W290"
+            android:exported="true"
+            android:label="Workout • Pill #290">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_290_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W291"
+            android:exported="true"
+            android:label="Workout • Scallop #291">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_291_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W292"
+            android:exported="true"
+            android:label="Workout • Tall #292">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_292_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W293"
+            android:exported="true"
+            android:label="Workout • Minimal #293">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_293_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W294"
+            android:exported="true"
+            android:label="Workout • Arch #294">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_294_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W295"
+            android:exported="true"
+            android:label="Reading • Rounded #295">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_295_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W296"
+            android:exported="true"
+            android:label="Reading • Pill #296">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_296_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W297"
+            android:exported="true"
+            android:label="Reading • Scallop #297">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_297_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W298"
+            android:exported="true"
+            android:label="Reading • Tall #298">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_298_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W299"
+            android:exported="true"
+            android:label="Reading • Minimal #299">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_299_info" />
+        </receiver>
+        <receiver
+            android:name=".studio300.M3W300"
+            android:exported="true"
+            android:label="Reading • Arch #300">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3w_300_info" />
+        </receiver>
     </application>
 </manifest>
