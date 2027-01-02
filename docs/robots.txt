@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammadmmb3-svg.github.io/m3-widget-studio/sitemap.xml
