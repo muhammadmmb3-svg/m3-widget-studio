@@ -5,32 +5,61 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 
 /**
- * Loads bundled custom wallpaper images from app/src/main/assets/wallpapers_80/
- * without hardcoding filenames. Returns empty list gracefully if not yet dropped in.
+ * Loads bundled wallpaper images recursively from app/src/main/assets/wallpapers_80/.
+ * Supports category subfolders such as Abstract/01_aurora.jpg automatically.
  */
 object M3WallpaperPackLoader {
 
     const val ASSET_DIR = "wallpapers_80"
 
-    fun listAssetWallpapers(context: Context): List<String> {
-        return try {
-            context.assets.list(ASSET_DIR)
-                ?.filter { name ->
-                    val lower = name.lowercase()
-                    lower.endsWith(".webp") || lower.endsWith(".jpg") ||
-                        lower.endsWith(".jpeg") || lower.endsWith(".png")
-                }
-                ?.sorted()
-                ?: emptyList()
-        } catch (_: Throwable) {
-            emptyList()
-        }
+    data class AssetWallpaper(
+        val category: String,
+        val title: String,
+        val assetPath: String
+    )
+
+    private fun isImage(name: String): Boolean {
+        val lower = name.lowercase()
+        return lower.endsWith(".webp") || lower.endsWith(".jpg") ||
+            lower.endsWith(".jpeg") || lower.endsWith(".png")
     }
 
-    fun loadBitmap(context: Context, fileName: String, maxDim: Int = 1080): Bitmap? {
+    private fun prettify(fileName: String): String {
+        return fileName
+            .substringBeforeLast('.')
+            .replace(Regex("^\\d+_"), "")
+            .replace('_', ' ')
+            .split(' ')
+            .filter { it.isNotBlank() }
+            .joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+    }
+
+    fun listAll(context: Context): List<AssetWallpaper> {
+        val out = mutableListOf<AssetWallpaper>()
+        try {
+            val top = context.assets.list(ASSET_DIR)?.sorted() ?: return emptyList()
+            for (entry in top) {
+                val path = "$ASSET_DIR/$entry"
+                if (isImage(entry)) {
+                    out.add(AssetWallpaper("Collection", prettify(entry), path))
+                } else {
+                    val nested = context.assets.list(path)?.sorted().orEmpty()
+                    for (file in nested) {
+                        if (isImage(file)) {
+                            out.add(AssetWallpaper(entry, prettify(file), "$path/$file"))
+                        }
+                    }
+                }
+            }
+        } catch (_: Throwable) {
+        }
+        return out
+    }
+
+    fun loadBitmap(context: Context, assetPath: String, maxDim: Int = 720): Bitmap? {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            context.assets.open("$ASSET_DIR/$fileName").use {
+            context.assets.open(assetPath).use {
                 BitmapFactory.decodeStream(it, null, bounds)
             }
             var sample = 1
@@ -38,7 +67,7 @@ object M3WallpaperPackLoader {
                 sample *= 2
             }
             val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-            context.assets.open("$ASSET_DIR/$fileName").use {
+            context.assets.open(assetPath).use {
                 BitmapFactory.decodeStream(it, null, opts)
             }
         } catch (_: Throwable) {

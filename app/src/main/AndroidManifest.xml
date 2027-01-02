@@ -513,5 +513,29 @@
             android:name=".v3.M3ClockStudioActivity"
             android:exported="false"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity
+            android:name=".v3.M3MakerActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity
+            android:name=".v3.M3WallpaperGalleryActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <receiver
+            android:name=".v3.M3AdaptiveClockWidgetProvider"
+            android:exported="true"
+            android:label="M3 Adaptive Clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.pulsem3.widgets.ACTION_ADAPTIVE_CLOCK_TICK" />
+                <action android:name="com.pulsem3.widgets.ACTION_ADAPTIVE_CLOCK_CYCLE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/m3_adaptive_clock_widget_info" />
+        </receiver>
     </application>
 </manifest>

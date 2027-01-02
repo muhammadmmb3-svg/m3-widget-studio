@@ -1,7 +1,8 @@
 package com.pulsem3.widgets.v3
 
-import android.annotation.SuppressLint
 import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -9,140 +10,210 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import android.view.ViewGroup
-import android.webkit.WebChromeClient
-import android.webkit.WebSettings
-import android.webkit.WebView
-import android.webkit.WebViewClient
+import android.view.animation.OvershootInterpolator
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 
 /**
- * Interactive 28 Adaptive Digital Clocks Studio screen.
- * Syncs automatically with the device's Material You system_accent1 seed color.
+ * Native 28 Adaptive Clock Widgets Studio.
+ * Shows the exact Canvas bitmap that lands on your home screen, with 1-tap + Add pinning.
  */
 class M3ClockStudioActivity : Activity() {
 
-    private var webView: WebView? = null
+    private var useMaterialYou = true
+    private lateinit var listHost: LinearLayout
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val isDark = (resources.configuration.uiMode and
-            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
-
-        val bg = if (isDark) Color.parseColor("#0F0E13") else Color.parseColor("#F7F2FA")
-        val fg = if (isDark) Color.parseColor("#F5EFF7") else Color.parseColor("#1D1B20")
-        val chipBg = if (isDark) Color.parseColor("#2B2930") else Color.parseColor("#E8DEF8")
-
-        val seedHex = M3AdaptiveClocks.resolveMaterialYouSeedHex(this)
-
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(bg)
-            layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
+            setBackgroundColor(Color.parseColor("#10121B"))
         }
 
+        // Header
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(18), dp(14), dp(12))
+            setPadding(dp(16), dp(22), dp(16), dp(12))
         }
 
-        val backBtn = TextView(this).apply {
+        val back = TextView(this).apply {
             text = "←"
             textSize = 20f
-            setTextColor(fg)
+            setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(chipBg)
+                setColor(Color.parseColor("#252836"))
             }
-            layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+            layoutParams = LinearLayout.LayoutParams(dp(42), dp(42))
+            attachBounce(this)
             setOnClickListener { finish() }
         }
 
-        val titleWrap = LinearLayout(this).apply {
+        val titleBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), 0, 0, 0)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
-
-        val title = TextView(this).apply {
-            text = "Adaptive Clocks"
+        titleBox.addView(TextView(this).apply {
+            text = "Adaptive Clocks (28)"
             textSize = 20f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(fg)
-        }
-
-        val subtitle = TextView(this).apply {
-            text = "28 styles • Live Material You ($seedHex) • Tap any clock"
+            setTextColor(Color.WHITE)
+        })
+        titleBox.addView(TextView(this).apply {
+            text = "Real home-screen widgets • Tap + Add to pin"
             textSize = 12f
-            setTextColor(if (isDark) Color.parseColor("#CAC4D0") else Color.parseColor("#49454F"))
-        }
+            setTextColor(Color.parseColor("#B8C0E0"))
+        })
 
-        titleWrap.addView(title)
-        titleWrap.addView(subtitle)
-
-        val syncBtn = TextView(this).apply {
-            text = "Sync"
+        val modeChip = TextView(this).apply {
+            text = "M3 Sync"
             textSize = 12f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(fg)
+            setTextColor(Color.parseColor("#111318"))
             setPadding(dp(14), dp(8), dp(14), dp(8))
             background = GradientDrawable().apply {
-                cornerRadius = dp(20).toFloat()
-                setColor(chipBg)
+                cornerRadius = 999f
+                setColor(Color.parseColor("#D0BCFF"))
             }
+            attachBounce(this)
             setOnClickListener {
-                val freshHex = M3AdaptiveClocks.resolveMaterialYouSeedHex(this@M3ClockStudioActivity)
-                webView?.evaluateJavascript(
-                    "if(typeof setSeed==='function'){setSeed('$freshHex');seed.value='$freshHex';}",
-                    null
+                useMaterialYou = !useMaterialYou
+                text = if (useMaterialYou) "M3 Sync" else "Classic"
+                (background as GradientDrawable).setColor(
+                    if (useMaterialYou) Color.parseColor("#D0BCFF") else Color.parseColor("#A8C7FA")
                 )
+                renderClocks()
             }
         }
 
-        header.addView(backBtn)
-        header.addView(titleWrap)
-        header.addView(syncBtn)
+        header.addView(back)
+        header.addView(titleBox)
+        header.addView(modeChip)
         root.addView(header)
 
-        val wv = WebView(this).apply {
-            setBackgroundColor(Color.TRANSPARENT)
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.cacheMode = WebSettings.LOAD_DEFAULT
-            webChromeClient = WebChromeClient()
-            webViewClient = object : WebViewClient() {
-                override fun onPageFinished(view: WebView?, url: String?) {
-                    super.onPageFinished(view, url)
-                    view?.evaluateJavascript(
-                        "if(typeof setSeed==='function'){setSeed('$seedHex');if(window.seed)seed.value='$seedHex';}",
-                        null
-                    )
-                }
-            }
+        val scroll = ScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
             )
         }
-        webView = wv
-        root.addView(wv)
-        setContentView(root)
+        listHost = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(6), dp(16), dp(28))
+        }
+        scroll.addView(listHost)
+        root.addView(scroll)
 
-        wv.loadUrl("file:///android_asset/digital_clocks.html")
+        setContentView(root)
+        renderClocks()
+    }
+
+    private fun renderClocks() {
+        listHost.removeAllViews()
+        M3AdaptiveClocks.ALL.forEach { spec ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(14), dp(14), dp(14), dp(12))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(24).toFloat()
+                    setColor(Color.parseColor("#191C2A"))
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(12) }
+            }
+            attachBounce(card)
+
+            val preview = ImageView(this).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(112)
+                )
+                setImageBitmap(
+                    M3AdaptiveClockRenderer.render(
+                        this@M3ClockStudioActivity,
+                        spec.id,
+                        720,
+                        280,
+                        useMaterialYou = useMaterialYou
+                    )
+                )
+            }
+
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(4), dp(8), dp(2), 0)
+            }
+
+            val meta = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            meta.addView(TextView(this).apply {
+                text = spec.name
+                textSize = 15f
+                typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                setTextColor(Color.WHITE)
+            })
+            meta.addView(TextView(this).apply {
+                text = if (spec.stacked) "Stacked • Tap widget to cycle styles" else "${spec.fontFamily} • Tap widget to cycle"
+                textSize = 11f
+                setTextColor(Color.parseColor("#9DA5C2"))
+            })
+
+            val addBtn = TextView(this).apply {
+                text = "+ Add"
+                textSize = 13f
+                typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                setTextColor(Color.parseColor("#111318"))
+                setPadding(dp(18), dp(9), dp(18), dp(9))
+                background = GradientDrawable().apply {
+                    cornerRadius = 999f
+                    setColor(Color.parseColor("#A8C7FA"))
+                }
+                attachBounce(this)
+                setOnClickListener { pinClockWidget(spec) }
+            }
+
+            row.addView(meta)
+            row.addView(addBtn)
+            card.addView(preview)
+            card.addView(row)
+            listHost.addView(card)
+        }
+    }
+
+    private fun pinClockWidget(spec: M3AdaptiveClocks.ClockSpec) {
+        M3AdaptiveClockWidgetProvider.setPendingClockId(this, spec.id)
+        val awm = AppWidgetManager.getInstance(this)
+        val cn = ComponentName(this, M3AdaptiveClockWidgetProvider::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && awm.isRequestPinAppWidgetSupported) {
+            awm.requestPinAppWidget(cn, null, null)
+            Toast.makeText(this, "Pinning ${spec.name} clock widget…", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Add 'M3 Adaptive Clock' from your launcher widget picker", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun attachBounce(view: android.view.View) {
+        view.setOnTouchListener { v, e ->
+            when (e.action) {
+                android.view.MotionEvent.ACTION_DOWN ->
+                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(90).start()
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL ->
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(260)
+                        .setInterpolator(OvershootInterpolator(2.2f)).start()
+            }
+            false
+        }
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
-
-    override fun onDestroy() {
-        webView?.destroy()
-        webView = null
-        super.onDestroy()
-    }
 }

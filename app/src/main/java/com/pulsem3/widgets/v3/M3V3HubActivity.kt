@@ -134,7 +134,7 @@ class M3V3HubActivity : Activity() {
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
         })
         header.addView(TextView(this).apply {
-            text = "v3.1 Studio • Widgets • Walls • 28 Clocks • Maker"
+            text = "v3.2 Studio • 60 Widgets • 28 Clocks • 120 Walls • Maker"
             textSize = 13f
             setTextColor(Color.parseColor("#C5CAE9"))
             setPadding(0, 4, 0, 0)
@@ -171,7 +171,7 @@ class M3V3HubActivity : Activity() {
             startActivity(Intent(this, M3ClockStudioActivity::class.java))
         }
         val tabMaker = tabButton("Maker", false) {
-            startActivity(Intent(this, com.pulsem3.widgets.MainActivity::class.java))
+            startActivity(Intent(this, M3MakerActivity::class.java))
         }
         nav.addView(tabW)
         nav.addView(tabWall)
@@ -340,6 +340,22 @@ class M3V3HubActivity : Activity() {
             setOnClickListener { activeWallCat = null; renderScreen() }
         }
         catRow.addView(allChip)
+        catRow.addView(TextView(this).apply {
+            text = "Pack (80)"
+            textSize = 13f
+            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            setTextColor(Color.parseColor("#111318"))
+            setPadding(30, 18, 30, 18)
+            background = GradientDrawable().apply {
+                cornerRadius = 999f
+                setColor(Color.parseColor("#A8C7FA"))
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { rightMargin = 14 }
+            attachBounce(this)
+            setOnClickListener { startActivity(Intent(this@M3V3HubActivity, M3WallpaperGalleryActivity::class.java)) }
+        })
 
         WallCategory.values().forEach { cat ->
             val sel = activeWallCat == cat
