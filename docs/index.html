@@ -3,30 +3,613 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>M3 FOR GALAXY — Material 3 Widgets, Adaptive Clocks &amp; HD Wallpapers</title>
-  <meta name="description" content="Download M3 FOR GALAXY v3.2.0 APK: 60 Material 3 Expressive widgets, 28 adaptive digital clock widgets, 120 HD wallpapers, and Magic Portrait wallpaper maker for Android and One UI." />
-  <meta property="og:title" content="M3 FOR GALAXY v3.2.0" />
-  <meta property="og:description" content="60 Material 3 Expressive widgets, 28 adaptive clock widgets, 120 HD wallpapers &amp; wallpaper maker for Android." />
+  <title>M3 FOR GALAXY v3.3.1 — Material 3 Expressive Studio</title>
+  <meta name="description" content="Download M3 FOR GALAXY v3.3.1: 60 Material 3 Expressive widgets, 28 adaptive digital clock AppWidgets, 120 HD wallpapers with live lock-screen overlays and full adjustments, Magic Portrait Maker, and built-in auto-updater." />
+  <meta property="og:title" content="M3 FOR GALAXY v3.3.1 — Material 3 Expressive Studio" />
+  <meta property="og:description" content="60 flat 2D widgets, 28 adaptive clock AppWidgets, 120 HD wallpapers with live lock-screen overlays, standalone Maker &amp; auto-updater." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "M3 FOR GALAXY",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "PersonalizationApplication",
+    "softwareVersion": "3.3.1",
+    "downloadUrl": "https://github.com/muhammadmmb3-svg/m3-widget-studio/releases/latest",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
-    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#10121b;color:#f5eff7;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
-    .card{max-width:640px;background:#191c2a;border-radius:28px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-    h1{margin:0 0 8px;font-size:32px;letter-spacing:-.5px}
-    p{color:#c5cae9;line-height:1.6}
-    .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#d0bcff;color:#111318;font-weight:700;text-decoration:none}
-    ul{color:#e0e3f5;line-height:1.8;padding-left:20px}
+    :root {
+      --bg: #090b12;
+      --surface: rgba(21, 24, 38, 0.78);
+      --surface-solid: #151826;
+      --surface-2: #1f2336;
+      --text: #f7f2fb;
+      --muted: #aeb7d8;
+      --a1: #d0bcff;
+      --a2: #a8c7fa;
+      --a3: #4c6ef5;
+      --on-a: #0f1118;
+      --border: rgba(255,255,255,0.08);
+      --r: 28px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Ambient animated background orbs */
+    .orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb.o1 { width: 420px; height: 420px; background: var(--a3); top: -90px; left: -100px; }
+    .orb.o2 { width: 380px; height: 380px; background: var(--a1); bottom: -80px; right: -80px; animation-delay: -6s; }
+    .orb.o3 { width: 260px; height: 260px; background: var(--a2); top: 45%; left: 50%; animation-delay: -11s; opacity: 0.16; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.12); }
+    }
+
+    .wrap { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 16px 20px 80px; }
+
+    /* Floating glass pill nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px 10px 18px;
+      background: rgba(16, 19, 30, 0.72);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: sticky; top: 14px; z-index: 40;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.3px; font-size: 15px; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--a1), var(--a3));
+      color: #0f1118; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900;
+      box-shadow: 0 4px 16px rgba(208,188,255,.3);
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer;
+      transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, background .2s ease;
+    }
+    .pill:hover { transform: translateY(-2px) scale(1.03); }
+    .pill:active { transform: scale(.95); }
+    .pill-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      color: var(--on-a);
+      box-shadow: 0 8px 26px rgba(168,199,250,.28);
+    }
+    .pill-tonal {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.18fr .82fr;
+      gap: 36px; align-items: center; padding: 60px 0 44px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(208,188,255,.12); border: 1px solid rgba(208,188,255,.25);
+      color: var(--a1); font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7;
+      box-shadow: 0 0 10px #6ee7b7;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 6.4vw, 68px);
+      line-height: 1.02; letter-spacing: -1.8px;
+    }
+    .grad {
+      background: linear-gradient(115deg, var(--a1), var(--a2), var(--a3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { color: var(--muted); font-size: 17px; line-height: 1.62; max-width: 550px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .swatches { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 999px; border: 2px solid rgba(255,255,255,.2);
+      cursor: pointer; transition: transform .22s cubic-bezier(.34,1.56,.64,1);
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.24); border-color: #fff; }
+
+    /* Hero phone */
+    .phone {
+      width: 100%; max-width: 312px; margin: 0 auto;
+      aspect-ratio: 9 / 19; border-radius: 44px;
+      background: #0a0c14; border: 7px solid #262b40;
+      padding: 18px; position: relative; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.06);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .phone:hover { transform: translateY(-6px) rotate(-1deg); }
+    .notch {
+      width: 72px; height: 18px; border-radius: 999px; background: #000;
+      margin: 0 auto 10px; position: relative; z-index: 3;
+    }
+    .phone-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 18% 24%, var(--a3), transparent 55%),
+        radial-gradient(circle at 82% 76%, var(--a1), transparent 55%),
+        #0b0e18;
+      opacity: .78;
+    }
+    .phone-inner { position: relative; z-index: 2; height: calc(100% - 28px); display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-clock {
+      text-align: center; margin-top: 16px;
+      font-size: 66px; font-weight: 900; line-height: .94; letter-spacing: -2.2px;
+      background: linear-gradient(155deg, #fff, var(--a1), var(--a2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      cursor: pointer; user-select: none;
+    }
+    .hero-clock.stacked { white-space: pre-line; font-size: 72px; }
+    .hero-clock-sub { text-align: center; font-size: 11px; color: rgba(255,255,255,.8); margin-top: 8px; }
+    .mock-card {
+      background: rgba(18, 22, 36, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px; padding: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px;
+    }
+    .stat { background: rgba(255,255,255,.07); border-radius: 14px; padding: 10px; }
+    .stat b { display: block; font-size: 17px; color: var(--a2); }
+    .dock {
+      display: flex; justify-content: space-around; align-items: center;
+      background: rgba(255,255,255,.09); border-radius: 999px; padding: 10px;
+      backdrop-filter: blur(12px);
+    }
+    .dock i { width: 32px; height: 32px; border-radius: 11px; display: block; background: var(--a1); }
+    .dock i:nth-child(2) { background: var(--a2); }
+    .dock i:nth-child(3) { background: var(--a3); }
+    .dock i:nth-child(4) { background: #f5eff7; }
+
+    /* Marquee ribbon */
+    .marquee {
+      margin: 26px 0 8px; overflow: hidden;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex; gap: 28px; width: max-content;
+      animation: scroll 28s linear infinite;
+      color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    }
+    .marquee-track span::after { content: "✦"; margin-left: 28px; color: var(--a1); }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section headers */
+    h2.sec { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.8px; margin: 58px 0 10px; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0 0 22px; max-width: 620px; }
+
+    /* Bento cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--r); padding: 24px;
+      transition: transform .26s cubic-bezier(.34,1.56,.64,1), border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(208,188,255,.35); }
+    .num {
+      font-size: 40px; font-weight: 900; letter-spacing: -1.2px; margin-bottom: 6px;
+      background: linear-gradient(120deg, var(--a1), var(--a2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.58; }
+
+    /* 28 Clock pills */
+    .clock-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .clock-chip {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .18s ease;
+    }
+    .clock-chip:hover, .clock-chip.active {
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      color: var(--on-a); transform: scale(1.06);
+    }
+
+    /* Interactive Wallpaper Lab */
+    .lab {
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--r); padding: 26px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center;
+    }
+    .stage {
+      height: 340px; border-radius: 26px; overflow: hidden; position: relative;
+      background: #0a0c14; border: 1px solid var(--border);
+    }
+    .stage-art {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, #4c6ef5 0%, transparent 50%),
+        radial-gradient(circle at 78% 68%, #d0bcff 0%, transparent 52%),
+        radial-gradient(circle at 60% 18%, #ff7a90 0%, transparent 46%),
+        #111524;
+    }
+    .stage-tint { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    .stage-dim { position: absolute; inset: 0; background: #000; opacity: .15; pointer-events: none; }
+    .stage-ov {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+    }
+    .stage-clock { font-size: 62px; font-weight: 900; letter-spacing: -2px; text-shadow: 0 10px 26px rgba(0,0,0,.5); }
+    .stage-widget {
+      margin-top: 14px; background: rgba(16,19,30,.68); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.12); border-radius: 20px;
+      padding: 10px 18px; font-size: 12px; color: #f5eff7; display: none;
+    }
+    .controls label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+    .controls input[type=range] { width: 100%; accent-color: var(--a1); }
+    .tint-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tiny-pill {
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .tiny-pill.active { background: var(--a1); color: var(--on-a); }
+
+    /* Release cards */
+    .ver {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: var(--surface-2); color: var(--a2); margin-bottom: 10px;
+    }
+    .ver.latest { background: var(--a1); color: var(--on-a); }
+
+    /* FAQ */
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px 22px; margin-bottom: 12px;
+    }
+    summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+    details p { color: var(--muted); font-size: 14px; line-height: 1.62; margin: 10px 0 0; }
+
+    /* Footer */
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 840px) {
+      .hero, .lab { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 32px; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>M3 FOR GALAXY</h1>
-    <p>Material 3 Expressive widgets, adaptive digital clock widgets, 120 HD wallpapers, and a built-in Magic Portrait wallpaper maker for Android &amp; Samsung One UI.</p>
-    <ul>
-      <li><strong>60 Pure Flat 2D Widgets</strong> with live previews &amp; 1-tap pinning</li>
-      <li><strong>28 Adaptive Clock Widgets</strong> with Material You color sync &amp; tap-to-cycle</li>
-      <li><strong>120 HD Wallpapers</strong> (40 procedural + 80 collection pack)</li>
-      <li><strong>Standalone Wallpaper Maker</strong> inside the v3.2 Studio UI</li>
-    </ul>
-    <a class="btn" href="https://github.com/muhammadmmb3-svg/m3-widget-studio/releases/latest">Download v3.2.0 APK</a>
-  </main>
+  <div class="orbs">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="logo">M3</span><span>M3 FOR GALAXY</span></div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#clocks">28 Clocks</a>
+        <a href="#lab">Customizer</a>
+        <a href="#releases">Releases</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="pill pill-primary" href="https://github.com/muhammadmmb3-svg/m3-widget-studio/releases/latest">Download v3.3.1</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>v3.3.1 Stable • Free • Auto-Updating</div>
+        <h1>Material 3 Expressive, <span class="grad">built for Galaxy.</span></h1>
+        <p class="lead">
+          60 pure flat 2D widgets, 28 adaptive digital clock AppWidgets, 120 HD wallpapers with live lock-screen overlays and full adjustments, a standalone Magic Portrait wallpaper maker, and silent GitHub auto-updates.
+        </p>
+        <div class="cta-row">
+          <a class="pill pill-primary" href="https://github.com/muhammadmmb3-svg/m3-widget-studio/releases/latest">⬇ Download v3.3.1 APK</a>
+          <a class="pill pill-tonal" href="https://github.com/muhammadmmb3-svg/m3-widget-studio">GitHub Repo</a>
+        </div>
+        <div class="swatches">
+          <span>Try live Material You palette:</span>
+          <button class="swatch active" style="background:#d0bcff" data-a="#d0bcff" data-b="#a8c7fa" data-c="#4c6ef5" aria-label="Lavender Cobalt"></button>
+          <button class="swatch" style="background:#ffb4a2" data-a="#ffb4a2" data-b="#ffd166" data-c="#e63946" aria-label="Sunset Crimson"></button>
+          <button class="swatch" style="background:#6ee7b7" data-a="#a7f3d0" data-b="#67e8f9" data-c="#0f766e" aria-label="Mint Aurora"></button>
+          <button class="swatch" style="background:#f9a8d4" data-a="#fbcfe8" data-b="#c4b5fd" data-c="#be185d" aria-label="Berry Expressive"></button>
+        </div>
+      </div>
+
+      <div class="phone" title="Tap the clock to switch adaptive styles">
+        <div class="phone-bg"></div>
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div>
+            <div class="hero-clock" id="heroClock">16:30</div>
+            <div class="hero-clock-sub" id="heroClockSub">M3 Tall • Tap clock to cycle</div>
+          </div>
+          <div class="mock-card">
+            <div class="stat"><b>60</b>Widgets</div>
+            <div class="stat"><b>28</b>Clocks</div>
+            <div class="stat"><b>120</b>HD Walls</div>
+            <div class="stat"><b>Auto</b>Updates</div>
+          </div>
+          <div class="dock"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>60 Pure Flat 2D Widgets</span>
+        <span>28 Adaptive Clock AppWidgets</span>
+        <span>120 HD Wallpapers</span>
+        <span>Drag-to-Pan &amp; Zoom Customizer</span>
+        <span>Live Lock Clock Overlays</span>
+        <span>Magic Portrait Maker</span>
+        <span>Built-in Auto-Updater</span>
+        <span>60 Pure Flat 2D Widgets</span>
+        <span>28 Adaptive Clock AppWidgets</span>
+        <span>120 HD Wallpapers</span>
+        <span>Drag-to-Pan &amp; Zoom Customizer</span>
+        <span>Live Lock Clock Overlays</span>
+        <span>Magic Portrait Maker</span>
+        <span>Built-in Auto-Updater</span>
+      </div>
+    </div>
+
+    <h2 class="sec" id="features">Everything in one bouncy Studio</h2>
+    <p class="sub">Designed to feel fast, tactile, and cohesive across Samsung One UI and Android 8.0+.</p>
+    <div class="grid-4">
+      <div class="card">
+        <div class="num">60</div>
+        <h3>Flat 2D Widgets</h3>
+        <p>30 original native live widgets + 30 Flagship Expressive cards with real off-thread previews and 1-tap home-screen pinning.</p>
+      </div>
+      <div class="card">
+        <div class="num">28</div>
+        <h3>Clock AppWidgets</h3>
+        <p>Real offline home-screen clocks with Material You gradients, glow/shadow effects, stacked layouts, and tap-to-cycle styles.</p>
+      </div>
+      <div class="card">
+        <div class="num">120</div>
+        <h3>HD Wallpapers</h3>
+        <p>40 procedural HD walls + an 80-wallpaper collection with drag-to-pan, zoom, dim, contrast, saturation, blur, and tint chips.</p>
+      </div>
+      <div class="card">
+        <div class="num">v3.3</div>
+        <h3>Maker &amp; Auto-Update</h3>
+        <p>Standalone Magic Portrait wallpaper maker in the dark Studio shell, plus silent 6-hour GitHub Releases update alerts.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" id="clocks">All 28 Adaptive Digital Clocks</h2>
+    <p class="sub">Tap any style below to preview it live on the phone mockup at the top.</p>
+    <div class="clock-chips" id="clockList"></div>
+
+    <h2 class="sec" id="lab">Live Wallpaper Customizer Lab</h2>
+    <p class="sub">Try the same Dim, Contrast, Saturation, Soften, Tint, and Overlay preview tools built into v3.3.1.</p>
+    <div class="lab">
+      <div class="stage">
+        <div class="stage-art" id="stageArt"></div>
+        <div class="stage-tint" id="stageTint"></div>
+        <div class="stage-dim" id="stageDim"></div>
+        <div class="stage-ov" id="stageOv">
+          <div class="stage-clock" id="stageClock">16:30</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.82)">Lock Screen Overlay Preview</div>
+          <div class="stage-widget" id="stageWidget">Widget Mock • Material 3 Expressive</div>
+        </div>
+      </div>
+      <div class="controls">
+        <label>Dim / Darkness: <span id="lDim">15%</span></label>
+        <input type="range" id="sDim" min="0" max="75" value="15" />
+        <label>Contrast: <span id="lCon">100%</span></label>
+        <input type="range" id="sCon" min="50" max="150" value="100" />
+        <label>Saturation: <span id="lSat">115%</span></label>
+        <input type="range" id="sSat" min="0" max="180" value="115" />
+        <label>Soften / Blur: <span id="lBlur">0px</span></label>
+        <input type="range" id="sBlur" min="0" max="18" value="0" />
+        <div class="tint-row" id="tintRow">
+          <button class="tiny-pill active" data-t="">No Tint</button>
+          <button class="tiny-pill" data-t="#6750a4">M3 You</button>
+          <button class="tiny-pill" data-t="#000000">AMOLED</button>
+          <button class="tiny-pill" data-t="#ff8a3d">Warm</button>
+          <button class="tiny-pill" data-t="#4c6ef5">Cool</button>
+        </div>
+        <div class="cta-row" style="margin-top:16px">
+          <button class="pill pill-tonal" id="btnMode">Overlay: Lock Clock</button>
+          <button class="pill pill-tonal" id="btnReset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec" id="releases">Release Timeline</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="ver latest">v3.3.1 • Latest</span>
+        <h3>Tactile Icon &amp; Auto-Updater</h3>
+        <p>New 3-card launcher icon across all densities, full wallpaper adjustments, live lock-clock/widget overlays, and silent GitHub Releases updater.</p>
+      </div>
+      <div class="card">
+        <span class="ver">v3.2.0</span>
+        <h3>28 Clock Widgets &amp; 80 Pack</h3>
+        <p>Turned all 28 adaptive clocks into real native home-screen AppWidgets, extracted Magic Portrait Maker, and bundled 80 curated HD wallpapers.</p>
+      </div>
+      <div class="card">
+        <span class="ver">v3.0.0</span>
+        <h3>Material 3 Studio UI</h3>
+        <p>Launched the bouncy dark Material 3 Expressive hub with real live widget previews, 1-tap pinning, and 40 procedural HD wallpapers.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" id="faq">FAQ</h2>
+    <details open>
+      <summary>How do I install M3 FOR GALAXY?</summary>
+      <p>Tap <strong>Download v3.3.1 APK</strong>, open it on Android 8.0+, and allow install from your browser if prompted.</p>
+    </details>
+    <details>
+      <summary>Does it work on non-Samsung phones?</summary>
+      <p>Yes — it runs on Android 8.0+, with automatic Material You wallpaper color sync on Android 12+.</p>
+    </details>
+    <details>
+      <summary>How does auto-update work?</summary>
+      <p>Every 6 hours on launch, the app silently checks GitHub Releases and pops up a 1-tap APK download dialog when a newer version is available.</p>
+    </details>
+
+    <h2 class="sec">The M3 Ecosystem</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>M3 FOR GALAXY</h3>
+        <p>60 flat 2D widgets, 28 adaptive clock AppWidgets, 120 HD wallpapers &amp; Magic Portrait Maker.</p>
+      </div>
+      <div class="card">
+        <h3>The Perfect Launcher3</h3>
+        <p>Companion Android launcher tuned for Magic Portrait wallpapers and Material 3 Expressive setups.</p>
+      </div>
+      <div class="card">
+        <h3>M3 Icons</h3>
+        <p>Pure flat 2D Material You vector icon pack with real-time dynamic fallback masking.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div><strong>M3 FOR GALAXY</strong> • v3.3.1 Stable</div>
+      <div>
+        <a href="https://github.com/muhammadmmb3-svg/m3-widget-studio">GitHub</a> ·
+        <a href="https://github.com/muhammadmmb3-svg/m3-widget-studio/releases/latest">Latest Release</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const clocks = [
+      ["Orbit", 0, "0.06em", "normal"], ["Poster", 0, "0.01em", "normal"], ["Terminal", 0, "0.04em", "normal"],
+      ["Amber LCD", 0, "0.04em", "normal"], ["Editorial", 0, "0", "italic"], ["Neon tube", 0, "0.06em", "normal"],
+      ["Synthwave", 0, "0.04em", "italic"], ["Blueprint", 0, "0.1em", "normal"], ["Block", 0, "0.01em", "normal"],
+      ["Script", 0, "0", "italic"], ["Arcade", 0, "0.06em", "normal"], ["Cockpit", 0, "0.08em", "normal"],
+      ["Starfield", 0, "0.1em", "normal"], ["Marquee", 0, "0.04em", "normal"], ["Air", 0, "0.04em", "normal"],
+      ["Impact", 0, "0.03em", "normal"], ["Pixel", 0, "0.08em", "normal"], ["Roman", 0, "0.05em", "normal"],
+      ["Nixie", 0, "0.05em", "normal"], ["Dot matrix", 0, "0.1em", "normal"], ["Google Sans bulky", 1, "-0.02em", "normal"],
+      ["Google Sans wide", 0, "-0.01em", "normal"], ["M3 tall", 0, "-0.04em", "normal"], ["M3 thin", 0, "0.01em", "normal"],
+      ["M3 Roboto Flex", 0, "-0.02em", "normal"], ["Samsung style stacked", 1, "0", "normal"],
+      ["Samsung style thin", 0, "0.02em", "normal"], ["Samsung style sharp", 0, "0", "normal"]
+    ];
+    let idx = 22;
+    const heroClock = document.getElementById("heroClock");
+    const heroClockSub = document.getElementById("heroClockSub");
+    const stageClock = document.getElementById("stageClock");
+    const clockList = document.getElementById("clockList");
+
+    function renderTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const [name, stacked, ls, style] = clocks[idx];
+      heroClock.textContent = stacked ? `${hh}\n${mm}` : `${hh}:${mm}`;
+      heroClock.classList.toggle("stacked", !!stacked);
+      heroClock.style.letterSpacing = ls;
+      heroClock.style.fontStyle = style;
+      heroClockSub.textContent = `${name} • Tap clock to cycle`;
+      stageClock.textContent = `${hh}:${mm}`;
+      document.querySelectorAll(".clock-chip").forEach((c, i) => c.classList.toggle("active", i === idx));
+    }
+    clocks.forEach(([name], i) => {
+      const btn = document.createElement("button");
+      btn.className = "clock-chip" + (i === idx ? " active" : "");
+      btn.textContent = name;
+      btn.addEventListener("click", () => { idx = i; renderTime(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      clockList.appendChild(btn);
+    });
+    heroClock.addEventListener("click", () => { idx = (idx + 1) % clocks.length; renderTime(); });
+    renderTime();
+    setInterval(renderTime, 10000);
+
+    document.querySelectorAll(".swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
+        sw.classList.add("active");
+        document.documentElement.style.setProperty("--a1", sw.dataset.a);
+        document.documentElement.style.setProperty("--a2", sw.dataset.b);
+        document.documentElement.style.setProperty("--a3", sw.dataset.c);
+      });
+    });
+
+    const sDim = document.getElementById("sDim");
+    const sCon = document.getElementById("sCon");
+    const sSat = document.getElementById("sSat");
+    const sBlur = document.getElementById("sBlur");
+    const stageArt = document.getElementById("stageArt");
+    const stageDim = document.getElementById("stageDim");
+    const stageTint = document.getElementById("stageTint");
+    const stageOv = document.getElementById("stageOv");
+    const stageWidget = document.getElementById("stageWidget");
+
+    function updateLab() {
+      document.getElementById("lDim").textContent = sDim.value + "%";
+      document.getElementById("lCon").textContent = sCon.value + "%";
+      document.getElementById("lSat").textContent = sSat.value + "%";
+      document.getElementById("lBlur").textContent = sBlur.value + "px";
+      stageArt.style.filter = `contrast(${sCon.value}%) saturate(${sSat.value}%) blur(${sBlur.value}px)`;
+      stageDim.style.opacity = sDim.value / 100;
+    }
+    [sDim, sCon, sSat, sBlur].forEach(el => el.addEventListener("input", updateLab));
+    updateLab();
+
+    document.querySelectorAll("#tintRow .tiny-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tintRow .tiny-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (!btn.dataset.t) {
+          stageTint.style.opacity = 0;
+        } else {
+          stageTint.style.background = btn.dataset.t;
+          stageTint.style.opacity = 0.28;
+        }
+      });
+    });
+
+    let mode = 1; // 0=Clean, 1=Lock Clock, 2=Clock+Widget
+    document.getElementById("btnMode").addEventListener("click", e => {
+      mode = (mode + 1) % 3;
+      stageOv.style.display = mode === 0 ? "none" : "flex";
+      stageWidget.style.display = mode === 2 ? "block" : "none";
+      e.target.textContent = mode === 0 ? "Overlay: Clean" : mode === 1 ? "Overlay: Lock Clock" : "Overlay: Clock + Widget";
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      sDim.value = 15; sCon.value = 100; sSat.value = 115; sBlur.value = 0;
+      stageTint.style.opacity = 0;
+      document.querySelectorAll("#tintRow .tiny-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+      updateLab();
+    });
+  </script>
 </body>
 </html>
