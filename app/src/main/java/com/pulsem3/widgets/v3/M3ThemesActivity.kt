@@ -446,7 +446,7 @@ class M3ThemesActivity : Activity() {
             }
 
             // Top color strip + badge
-            val top = LinearLayout(this).apply {
+            val top = LinearLayout(this@M3ThemesActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
             }
