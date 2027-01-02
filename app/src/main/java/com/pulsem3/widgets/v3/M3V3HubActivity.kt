@@ -134,7 +134,7 @@ class M3V3HubActivity : Activity() {
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
         })
         header.addView(TextView(this).apply {
-            text = "v3.2 Studio • 60 Widgets • 28 Clocks • 120 Walls • Maker"
+            text = "v3.3 Studio • 60 Widgets • 28 Clocks • 120 Walls • Maker"
             textSize = 13f
             setTextColor(Color.parseColor("#C5CAE9"))
             setPadding(0, 4, 0, 0)
@@ -180,6 +180,7 @@ class M3V3HubActivity : Activity() {
         root.addView(nav)
 
         setContentView(root)
+        M3AutoUpdater.check(this)
         renderScreen()
     }
 
