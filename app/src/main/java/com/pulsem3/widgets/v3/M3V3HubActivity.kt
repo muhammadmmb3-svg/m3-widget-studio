@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -133,7 +134,7 @@ class M3V3HubActivity : Activity() {
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
         })
         header.addView(TextView(this).apply {
-            text = "v3.0 Studio • Live Previews • 1-Tap Add • 40 Wallpapers"
+            text = "v3.1 Studio • Widgets • Walls • 28 Clocks • Maker"
             textSize = 13f
             setTextColor(Color.parseColor("#C5CAE9"))
             setPadding(0, 4, 0, 0)
@@ -158,16 +159,24 @@ class M3V3HubActivity : Activity() {
             setBackgroundColor(Color.parseColor("#181B26"))
             setPadding(28, 18, 28, 26)
         }
-        val tabW = tabButton("Live Widgets", true) {
+        val tabW = tabButton("Widgets", true) {
             activeTab = 0
             renderScreen()
         }
-        val tabWall = tabButton("Wallpapers (40)", false) {
+        val tabWall = tabButton("Walls", false) {
             activeTab = 1
             renderScreen()
         }
+        val tabClocks = tabButton("Clocks", false) {
+            startActivity(Intent(this, M3ClockStudioActivity::class.java))
+        }
+        val tabMaker = tabButton("Maker", false) {
+            startActivity(Intent(this, com.pulsem3.widgets.MainActivity::class.java))
+        }
         nav.addView(tabW)
         nav.addView(tabWall)
+        nav.addView(tabClocks)
+        nav.addView(tabMaker)
         root.addView(nav)
 
         setContentView(root)
