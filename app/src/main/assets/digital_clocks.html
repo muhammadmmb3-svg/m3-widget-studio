@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital clocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Bebas+Neue&family=VT323&family=Share+Tech+Mono&family=Playfair+Display:ital,wght@1,600&family=Monoton&family=Audiowide&family=Major+Mono+Display&family=Rubik+Mono+One&family=Pacifico&family=Press+Start+2P&family=Michroma&family=Codystar&family=Bungee+Shade&family=Comfortaa:wght@300&family=Anton&family=Silkscreen&family=Cinzel:wght@700&family=Nixie+One&family=Doto:wght@900&family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Outfit:wght@200;600&family=Urbanist:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:transparent;padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.w{height:min(52vw,240px);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.w.big{position:fixed;inset:0;height:auto;z-index:9;background:Canvas}
+.g{display:inline-block}
+.t{display:inline-block;line-height:1.05;padding:.08em .14em;text-align:center;white-space:pre;
+   color:transparent;-webkit-background-clip:text;background-clip:text}
+#bar{grid-column:1/-1;display:flex;gap:12px;justify-content:center;align-items:center;font:14px system-ui}
+.t{--l:.5}
+@media (prefers-color-scheme:dark){.t{--l:.82}}
+</style></head><body>
+<script>
+// [name, font, size (cqw), background, text colour, extra CSS for the time]
+const C=[
+["Orbit","Orbitron",17,0,"#0aa5c2","text-shadow:0 0 14px #0bd"],
+["Poster","Bebas Neue",32,0,"#ff4d2e",""],
+["Terminal","VT323",30,0,"#22a84a","text-shadow:0 0 8px #0f4"],
+["Amber LCD","Share Tech Mono",22,0,"#d98e00",""],
+["Editorial","Playfair Display",24,0,"#6b7fb3","font-style:italic"],
+["Neon tube","Monoton",18,0,"#e83fb4","text-shadow:0 0 18px #f0a"],
+["Synthwave","Audiowide",18,0,"#ff5e7e","text-shadow:3px 3px #00b8d9"],
+["Blueprint","Major Mono Display",16,0,"#2f86d6",""],
+["Block","Rubik Mono One",14,0,"#d4a500",""],
+["Script","Pacifico",21,0,"#d6568a",""],
+["Arcade","Press Start 2P",12,0,"#e63946","text-shadow:4px 4px #1d3557"],
+["Cockpit","Michroma",15,0,"#5aa832",""],
+["Starfield","Codystar",22,0,"#7c83ff","text-shadow:0 0 6px #fff"],
+["Marquee","Bungee Shade",17,0,"#c4513f",""],
+["Air","Comfortaa",22,0,"#1d98ac",""],
+["Impact","Anton",32,0,"#888888","letter-spacing:.04em"],
+["Pixel","Silkscreen",19,0,"#6f8f4e",""],
+["Roman","Cinzel",21,0,"#b8942f",""],
+["Nixie","Nixie One",27,0,"#ff7a1f","text-shadow:0 0 6px #ff6a00,0 0 22px #ff4500"],
+["Dot matrix","Doto",24,0,"#ff3b30",""],
+["Google Sans bulky","Google Sans Flex",24,0,"#4285f4","font-weight:1000;font-variation-settings:'ROND' 100",1],
+["Google Sans wide","Google Sans Flex",19,0,"#e8710a","font-weight:900;font-stretch:151%;font-variation-settings:'ROND' 100"],
+["M3 tall","Google Sans Flex",40,0,"#9a6cf0","font-weight:700;font-stretch:25%;font-variation-settings:'ROND' 100"],
+["M3 thin","Google Sans Flex",30,0,"#0f9d8a","font-weight:100;font-variation-settings:'ROND' 100"],
+["M3 Roboto Flex","Roboto Flex",22,0,"#d6457a","font-weight:1000;font-stretch:151%"],
+["Samsung style stacked","Outfit",24,0,"#3b6fe0","font-weight:600",1],
+["Samsung style thin","Outfit",30,0,"#8a8f99","font-weight:200"],
+["Samsung style sharp","Urbanist",28,0,"#1a9e5c","font-weight:800"]
+];
+document.body.insertAdjacentHTML('afterbegin',
+ '<div id="bar"><label>Colour <input type="color" id="seed" value="#6750a4"></label><label>From wallpaper <input type="file" id="wall" accept="image/*"></label></div>');
+C.forEach(([n,f,,,c,x],i)=>{
+  const hue=(i%5-2)*18;
+  const tone=d=>`oklch(from var(--seed, #6750a4) var(--l) max(c, .11) calc(h + ${hue+d}))`;
+  // glow/shadow must be a filter on the wrapper when the text is gradient-filled
+  const sh=(x.match(/text-shadow:([^;]+)/)||[])[1];
+  const fx=sh?`filter:drop-shadow(${sh.split(/,(?=\s*\d)/)[0]})`:'';
+  const css=x.replace(/text-shadow:[^;]+;?/,'').replace(/'/g,'&#39;');
+  document.body.insertAdjacentHTML('beforeend',
+   `<div class="w" title="${n}"><div class="g" style="${fx}"><div class="t" style="font-family:'${f}',sans-serif;${css};background-image:linear-gradient(160deg,${tone(0)},${tone(50)})"></div></div></div>`);
+});
+
+const boxes=[...document.querySelectorAll('.w')], times=[...document.querySelectorAll('.t')];
+// scale each clock to fill its box, at any size
+function fit(i){
+  const b=boxes[i], t=times[i];
+  t.style.fontSize='100px';
+  const k=Math.min(b.clientWidth/t.offsetWidth, b.clientHeight/t.offsetHeight);
+  t.style.fontSize=100*k*0.96+'px';
+}
+const fitAll=()=>boxes.forEach((_,i)=>fit(i));
+let last='';
+function tick(){
+  const now=new Date();
+  const [h,m]=[now.getHours(),now.getMinutes()].map(v=>String(v).padStart(2,'0')); // 24h
+  if(h+m===last) return;
+  last=h+m;
+  times.forEach((e,i)=>e.textContent=h+(C[i][6]?'\n':':')+m);
+  fitAll();
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(boxes.indexOf(e.target))));
+boxes.forEach(b=>{ro.observe(b); b.onclick=()=>b.classList.toggle('big');}); // tap = full screen
+document.fonts.addEventListener('loadingdone',fitAll);
+tick(); setInterval(tick,1000);
+
+const setSeed=v=>{document.documentElement.style.setProperty('--seed',v); try{localStorage.seed=v}catch{}};
+seed.oninput=()=>setSeed(seed.value);
+try{ if(localStorage.seed) setSeed(seed.value=localStorage.seed) }catch{}
+
+// pick the wallpaper's dominant colour, weighted towards saturated pixels
+wall.onchange=async()=>{
+  if(!wall.files[0]) return;
+  const img=await createImageBitmap(wall.files[0]);
+  const g=Object.assign(document.createElement('canvas'),{width:48,height:48}).getContext('2d');
+  g.drawImage(img,0,0,48,48);
+  const d=g.getImageData(0,0,48,48).data, bins={};
+  for(let i=0;i<d.length;i+=4){
+    const p=[d[i],d[i+1],d[i+2]], w=(Math.max(...p)-Math.min(...p))**2+1;
+    const b=bins[p.map(v=>v>>5)]??=[0,0,0,0];
+    p.forEach((v,j)=>b[j]+=v*w); b[3]+=w;
+  }
+  const [r,gr,bl,n]=Object.values(bins).sort((a,b)=>b[3]-a[3])[0];
+  setSeed(seed.value='#'+[r,gr,bl].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join(''));
+};
+</script></body></html>
