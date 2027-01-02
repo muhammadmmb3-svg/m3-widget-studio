@@ -22,10 +22,6 @@
             android:name=".MainActivity"
             android:exported="true"
             android:theme="@style/Theme.M3WidgetStudio">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
 
         <receiver android:name=".widgets.ClockDateWidgetReceiver" android:exported="true" android:label="@string/widget_clock_label">
@@ -507,6 +503,11 @@
             android:name=".v3.M3V3HubActivity"
             android:exported="true"
             android:label="M3 Studio v3"
-            android:theme="@android:style/Theme.Material.NoActionBar" />
+            android:theme="@android:style/Theme.Material.NoActionBar" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
