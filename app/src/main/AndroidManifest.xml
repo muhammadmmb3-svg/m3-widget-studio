@@ -537,5 +537,6 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/m3_adaptive_clock_widget_info" />
         </receiver>
+            <activity android:name=".v3.M3ThemesActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
     </application>
 </manifest>

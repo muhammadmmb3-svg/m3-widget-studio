@@ -177,6 +177,10 @@ class M3V3HubActivity : Activity() {
         nav.addView(tabWall)
         nav.addView(tabClocks)
         nav.addView(tabMaker)
+        val tabThemes = tabButton("Themes", false) {
+            startActivity(Intent(this, M3ThemesActivity::class.java))
+        }
+        nav.addView(tabThemes)
         root.addView(nav)
 
         setContentView(root)
